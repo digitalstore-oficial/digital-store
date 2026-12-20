@@ -54,7 +54,7 @@
     header.sitio nav a { font-size: .95rem; text-decoration: none; color: var(--texto-suave); }
     header.sitio nav a:hover { color: var(--acento); }
 
-    .hero { padding-block: clamp(3rem, 9vw, 6rem) clamp(2rem, 5vw, 3rem); }
+    .hero { padding-block: clamp(2rem, 6vw, 3.5rem) clamp(1.25rem, 3vw, 1.75rem); }
     .hero h1 {
       font-size: clamp(2.2rem, 6vw, 3.8rem);
       line-height: 1.08; letter-spacing: -0.03em; font-weight: 800;
@@ -62,7 +62,7 @@
     }
     .hero p { margin-top: 1.1rem; max-width: 52ch; color: var(--texto-suave); font-size: 1.1rem; }
 
-    .productos { padding-block: 1rem 4rem; }
+    .productos { padding-block: .5rem 4rem; }
     .productos h2 { font-size: 1.5rem; letter-spacing: -0.01em; margin-bottom: 1.5rem; }
     .rejilla {
       display: grid; gap: 1.5rem;
@@ -94,11 +94,15 @@
     .boton:hover { background: var(--acento); color: #fff; }
     .boton:active { background: var(--acento-oscuro); }
 
-    .confianza { background: var(--superficie); padding-block: 2.5rem; }
-    .confianza h2 { font-size: 1.25rem; margin-bottom: .6rem; }
-    .confianza p { color: var(--texto-suave); max-width: 60ch; }
+    .confianza { background: linear-gradient(135deg, var(--acento) 0%, var(--acento-oscuro) 100%); color: #fff; padding-block: 3rem; }
+    .confianza .contenedor { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .confianza h2 { font-size: 1.5rem; letter-spacing: -0.01em; margin-bottom: .5rem; color: #fff; }
+    .confianza p { color: #dbeafe; max-width: 60ch; }
 
-    footer.sitio { border-top: 1px solid var(--borde); padding-block: 2rem; font-size: .92rem; color: var(--texto-suave); }
+    footer.sitio { background: #0f172a; border-top: 0; padding-block: 2.5rem; font-size: .92rem; color: #cbd5e1; }
+    footer.sitio a { color: #93c5fd; }
+    footer.sitio a:hover { color: #fff; }
+    footer.sitio :focus-visible { outline-color: #fff; }
     footer.sitio .contenedor { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; }
 
     .acciones { display: flex; flex-direction: column; gap: .5rem; margin-top: .6rem; }
@@ -191,10 +195,6 @@
     .pedido .boton { display: inline-block; width: auto; margin-top: .6rem; }
     .etiqueta { font-size: .78rem; font-weight: 700; padding: .1rem .6rem; border-radius: 999px; background: var(--superficie); }
 
-    .info-compra { padding-block: 0 1.5rem; }
-    .info-compra ul { list-style: none; display: grid; gap: .8rem; grid-template-columns: 1fr; border: 1px solid var(--borde); border-radius: 10px; background: var(--superficie); padding: 1rem 1.2rem; font-size: .95rem; }
-    @media (min-width: 640px) { .info-compra ul { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 1000px) { .info-compra ul { grid-template-columns: repeat(4, 1fr); } }
     .politicas { padding-block: 3rem; border-top: 1px solid var(--borde); }
     .politicas h2 { font-size: 1.5rem; letter-spacing: -0.01em; margin-bottom: .6rem; }
     .politicas h3 { font-size: 1.05rem; margin: 1.3rem 0 .3rem; }
@@ -270,9 +270,112 @@
     }
     .copiar-id:hover { background: var(--acento); color: #fff; }
 
+
+    /* ===== Mejoras visuales: hero, iconos, tarjetas, pasos, contraste ===== */
+    header.sitio { box-shadow: 0 4px 14px rgba(15,23,42,.04); }
+
+    .hero {
+      background:
+        radial-gradient(60% 80% at 85% 0%, rgba(29,78,216,.10), transparent 62%),
+        radial-gradient(55% 75% at 0% 100%, rgba(147,197,253,.28), transparent 65%),
+        linear-gradient(180deg, #f6faff 0%, #ffffff 100%);
+    }
+    .insignia {
+      display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 1.2rem;
+      padding: .35rem .95rem .35rem .7rem; border-radius: 999px;
+      background: rgba(255,255,255,.85); border: 1px solid #bfdbfe; color: var(--acento-oscuro);
+      font-size: .85rem; font-weight: 700; box-shadow: 0 2px 8px rgba(29,78,216,.08);
+    }
+    .insignia svg { width: 16px; height: 16px; flex: none; stroke: var(--acento); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 480px) { .insignia { font-size: .78rem; } }
+    .hero .hero-cta {
+      display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.8rem;
+      padding: .95rem 1.8rem; background: var(--acento); box-shadow: 0 8px 20px rgba(29,78,216,.28);
+      transition: background-color .15s, transform .15s, box-shadow .15s;
+    }
+    .hero .hero-cta:hover { background: var(--acento-oscuro); transform: translateY(-1px); box-shadow: 0 12px 26px rgba(29,78,216,.32); }
+    .hero .hero-cta svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .icono {
+      flex: none; width: 44px; height: 44px; border-radius: 12px;
+      background: #eff6ff; color: var(--acento);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .icono svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .icono--claro { background: rgba(255,255,255,.16); color: #fff; }
+
+    /* Barra compacta de beneficios */
+    .info-compra { padding-block: 0 1.25rem; }
+    .info-compra ul {
+      list-style: none; display: flex; flex-direction: column; gap: .35rem;
+      background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px;
+      padding: .6rem 1rem; font-size: .88rem; color: var(--texto-suave);
+    }
+    .info-compra li { display: flex; align-items: center; gap: .5rem; line-height: 1.35; }
+    .info-compra li svg { width: 18px; height: 18px; flex: none; stroke: var(--acento); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .info-compra li strong { color: var(--texto); font-weight: 700; }
+    @media (min-width: 760px) {
+      .info-compra ul { flex-direction: row; align-items: center; justify-content: space-between; gap: 1.5rem; padding: .7rem 1.4rem; border-radius: 999px; font-size: .92rem; }
+      .info-compra li + li { padding-left: 1.5rem; border-left: 1px solid var(--borde); }
+      .info-compra li { flex: 1; justify-content: center; }
+      .info-compra li:first-child { justify-content: flex-start; }
+      .info-compra li:last-child { justify-content: flex-end; }
+    }
+
+    .productos { padding-block: .5rem 4.5rem; }
+    .productos h2, .como h2, .faq h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); }
+    .tarjeta {
+      position: relative; border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(15,23,42,.05), 0 6px 18px rgba(15,23,42,.07);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .tarjeta .imagen { overflow: hidden; background: linear-gradient(135deg, #eff6ff, #dbeafe); }
+    .tarjeta .imagen img { transition: transform .35s ease; }
+    .tarjeta .cuerpo { padding: 1.25rem 1.3rem 1.4rem; gap: .6rem; }
+    .tarjeta .precio { letter-spacing: -0.02em; }
+    @media (hover: hover) {
+      .tarjeta:hover { transform: translateY(-4px); border-color: #bfdbfe; box-shadow: 0 2px 4px rgba(15,23,42,.06), 0 16px 34px rgba(29,78,216,.15); }
+      .tarjeta:hover .imagen img { transform: scale(1.04); }
+    }
+    .rejilla > .tarjeta:first-child { border-color: var(--acento); box-shadow: 0 0 0 1px var(--acento), 0 10px 26px rgba(29,78,216,.16); }
+    .rejilla > .tarjeta:first-child::before {
+      content: "Popular"; position: absolute; top: .8rem; left: .8rem; z-index: 1;
+      background: var(--acento); color: #fff; font-size: .72rem; font-weight: 800;
+      letter-spacing: .05em; text-transform: uppercase; padding: .25rem .7rem; border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(29,78,216,.35);
+    }
+
+    .como { background: var(--superficie); padding-block: 3.5rem; }
+    .como .sub { color: var(--texto-suave); margin: .4rem 0 2rem; max-width: 55ch; }
+    .pasos { list-style: none; display: grid; gap: 1.2rem; grid-template-columns: 1fr; }
+    @media (min-width: 760px) { .pasos { grid-template-columns: repeat(3, 1fr); } }
+    .pasos li {
+      background: var(--fondo); border: 1px solid var(--borde); border-radius: 14px; padding: 1.5rem 1.4rem;
+      box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 6px 16px rgba(15,23,42,.05);
+    }
+    .pasos .num {
+      display: inline-flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem;
+      border-radius: 50%; background: var(--acento); color: #fff; font-weight: 800; margin-bottom: .9rem;
+      box-shadow: 0 0 0 5px #dbeafe;
+    }
+    .pasos h3 { font-size: 1.1rem; margin-bottom: .3rem; }
+    .pasos p { color: var(--texto-suave); font-size: .95rem; }
+
+    .faq { background: var(--superficie); }
+    .faq details { box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+    .faq details[open] { background: var(--fondo); border-color: #bfdbfe; }
+    .soporte { background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%); }
+
+    .flotante { display: inline-flex; align-items: center; gap: .5rem; }
+    .flotante svg { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    dialog { border-radius: 16px; box-shadow: 0 24px 60px rgba(15,23,42,.35); }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .boton, .velo, .panel, .toast { transition: none; }
+      .boton, .velo, .panel, .toast, .tarjeta, .tarjeta .imagen img { transition: none; }
+      .tarjeta:hover { transform: none; }
+      .tarjeta:hover .imagen img { transform: none; }
     }
   </style>
 </head>
@@ -296,18 +399,34 @@
   <main id="inicio">
     <section class="hero">
       <div class="contenedor">
+        <span class="insignia">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Entrega digital rápida · Pago seguro con PayPal
+        </span>
         <h1 id="titulo-tienda">Digital Store</h1>
         <p id="descripcion-tienda"></p>
+        <a class="boton hero-cta" href="#productos">
+          Ver productos
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+        </a>
       </div>
     </section>
 
-    <section class="info-compra" aria-label="Condiciones de compra">
+    <section class="info-compra" aria-label="Ventajas de comprar con nosotros">
       <div class="contenedor">
         <ul>
-          <li><strong>Procesamiento:</strong> hasta <span data-horas="procesamiento">12</span> horas desde el pago.</li>
-          <li><strong>Entrega:</strong> máximo <span data-horas="entrega">24</span> horas.</li>
-          <li><strong>Devoluciones:</strong> solo durante las primeras <span data-horas="devolucion">24</span> horas.</li>
-          <li><strong>Garantía:</strong> los productos no tienen garantía.</li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span><strong>Entrega rápida</strong> (máx. <span data-horas="entrega">24</span> horas)</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 4 6v6c0 4.5 3.3 8 8 9 4.7-1 8-4.5 8-9V6l-8-3z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <span><strong>Pago seguro</strong> con PayPal</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <span><strong>Soporte oficial</strong> por Telegram</span>
+          </li>
         </ul>
       </div>
     </section>
@@ -319,10 +438,37 @@
       </div>
     </section>
 
+    <section class="como" id="como-funciona" aria-labelledby="titulo-como">
+      <div class="contenedor">
+        <h2 id="titulo-como">Cómo funciona</h2>
+        <p class="sub">Comprar es rápido y sencillo. Solo tres pasos.</p>
+        <ol class="pasos">
+          <li>
+            <span class="num" aria-hidden="true">1</span>
+            <h3>Elige tu producto</h3>
+            <p>Explora el catálogo y añade al carrito el que quieras, o pulsa «Comprar ahora».</p>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">2</span>
+            <h3>Paga seguro con PayPal</h3>
+            <p>Pagas directamente en PayPal, sin compartir tus datos bancarios con nosotros.</p>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">3</span>
+            <h3>Recibe tu pedido</h3>
+            <p>Lo procesamos y lo recibes en un máximo de <span data-horas="entrega">24</span> horas.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section class="confianza">
       <div class="contenedor">
-        <h2>Pago seguro con PayPal</h2>
-        <p>Al pulsar “Comprar ahora” se abrirá PayPal en una pestaña nueva. Pagas allí, sin compartir tus datos bancarios con nosotros. ¿Dudas con tu compra? Escríbenos.</p>
+        <span class="icono icono--claro" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 4 6v6c0 4.5 3.3 8 8 9 4.7-1 8-4.5 8-9V6l-8-3z"/><polyline points="9 12 11 14 15 10"/></svg></span>
+        <div>
+          <h2>Pago seguro con PayPal</h2>
+          <p>Al pulsar “Comprar ahora” se abrirá PayPal en una pestaña nueva. Pagas allí, sin compartir tus datos bancarios con nosotros. ¿Dudas con tu compra? Escríbenos.</p>
+        </div>
       </div>
     </section>
     <section class="politicas" id="politicas">
@@ -386,7 +532,7 @@
     </div>
   </footer>
 
-  <a class="flotante" data-telegram href="#soporte" target="_blank" rel="noopener noreferrer">¿Dudas? Telegram</a>
+  <a class="flotante" data-telegram href="#soporte" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>¿Dudas? Telegram</a>
 
   <!-- Carrito -->
   <div class="velo" id="velo"></div>
