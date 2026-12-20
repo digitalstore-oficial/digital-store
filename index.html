@@ -7,17 +7,18 @@
   <!-- ===== SEO: cambia TU-USUARIO y TU-REPOSITORIO por los tuyos ===== -->
   <title>Digital Store | Productos digitales exclusivos</title>
   <meta name="description" content="Productos digitales exclusivos y recursos listos para descargar. Compra de forma segura con PayPal.">
-  <link rel="canonical" href="https://jonielterrible-stack.github.io/digital-store/">
+  <link rel="canonical" href="https://digitalstore-oficial.github.io/digital-store/">
 
   <!-- Open Graph (vista previa al compartir en redes) -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Digital Store | Productos digitales exclusivos">
   <meta property="og:description" content="Productos digitales exclusivos y recursos listos para descargar. Compra de forma segura con PayPal.">
-  <meta property="og:url" content="https://jonielterrible-stack.github.io/digital-store/">
-  <meta property="og:image" content="https://jonielterrible-stack.github.io/digital-store/imagenes/producto1.jpg">
+  <meta property="og:url" content="https://digitalstore-oficial.github.io/digital-store/">
+  <meta property="og:image" content="https://digitalstore-oficial.github.io/digital-store/imagenes/producto1.jpg">
   <meta property="og:locale" content="es_ES">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#1d4ed8">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial,sans-serif' font-size='28' font-weight='800' text-anchor='middle' fill='%23ffffff'%3EDS%3C/text%3E%3C/svg%3E">
 
   <style>
     :root {
@@ -218,9 +219,60 @@
     .peligro:hover { background: #b91c1c; color: #fff; }
     @media (max-width: 560px) { header.sitio nav .enl { display: none; } }
 
+
+    /* ===== Mejoras: toast, detalle de producto, FAQ, copiar ID ===== */
+    .sr-solo { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    .toast {
+      position: fixed; left: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+      z-index: 35; display: flex; align-items: center; gap: .9rem;
+      max-width: min(380px, calc(100% - 2rem));
+      background: var(--texto); color: #fff; padding: .75rem 1rem; border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.25); font-size: .95rem; font-weight: 600;
+      opacity: 0; visibility: hidden; transform: translateY(12px);
+      transition: opacity .2s, transform .2s, visibility .2s;
+    }
+    .toast.visible { opacity: 1; visibility: visible; transform: none; }
+    .toast button { background: none; border: 0; color: #fff; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; padding: .2rem .1rem; white-space: nowrap; }
+    .toast button:hover { color: #bfdbfe; }
+    .toast :focus-visible { outline-color: #fff; }
+    @media (max-width: 640px) {
+      .toast { right: 1rem; bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px)); max-width: none; justify-content: space-between; }
+    }
+
+    .ver-detalles { align-self: center; margin-top: .2rem; padding: .3rem .6rem; }
+    dialog.detalle { width: min(560px, calc(100% - 2rem)); }
+    .detalle-img {
+      aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--superficie);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; font-weight: 800; color: var(--acento); margin-bottom: 1rem;
+    }
+    .detalle-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .detalle-desc { color: var(--texto-suave); }
+    .detalle-precio { font-size: 1.7rem; font-weight: 800; margin-top: .6rem; }
+    .detalle-cuerpo .acciones { margin-top: 1rem; }
+
+    .faq { padding-block: 3rem; border-top: 1px solid var(--borde); }
+    .faq h2 { font-size: 1.5rem; letter-spacing: -0.01em; margin-bottom: 1.2rem; }
+    .faq details { border: 1px solid var(--borde); border-radius: 10px; background: var(--fondo); margin-bottom: .7rem; max-width: 760px; }
+    .faq details[open] { background: var(--superficie); }
+    .faq summary { cursor: pointer; font-weight: 700; padding: .9rem 1.1rem; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--acento); flex: none; }
+    .faq details[open] summary::after { content: "\2212"; }
+    .faq details p { padding: 0 1.1rem 1rem; color: var(--texto-suave); max-width: 65ch; }
+
+    .id-pedido { word-break: break-all; }
+    .copiar-id {
+      font: inherit; font-size: .8rem; font-weight: 700; margin-left: .4rem; padding: .1rem .65rem;
+      border: 1px solid var(--acento); color: var(--acento); background: transparent;
+      border-radius: 999px; cursor: pointer; vertical-align: baseline;
+    }
+    .copiar-id:hover { background: var(--acento); color: #fff; }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .boton, .velo, .panel { transition: none; }
+      .boton, .velo, .panel, .toast { transition: none; }
     }
   </style>
 </head>
@@ -288,6 +340,32 @@
 
         <h3>¿Tienes alguna duda?</h3>
         <p>Cualquier duda sobre tu compra, escríbenos a nuestro soporte oficial por Telegram.</p>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="titulo-faq">
+      <div class="contenedor">
+        <h2 id="titulo-faq">Preguntas frecuentes</h2>
+
+        <details>
+          <summary>¿Cómo recibo mi producto después de pagar?</summary>
+          <p>Cuando se confirma tu pago, procesamos el pedido y te damos acceso al producto. Si has comprado con tu cuenta, verás el enlace de acceso en «Mi cuenta» (botón de arriba) en cuanto esté listo. PayPal además te envía el recibo por correo. Si tienes cualquier duda, escríbenos por Telegram indicando tu número de pedido.</p>
+        </details>
+
+        <details>
+          <summary>¿Cuánto tarda la entrega?</summary>
+          <p>El tiempo máximo de entrega es de <span data-horas="entrega">24</span> horas desde que se confirma el pago.</p>
+        </details>
+
+        <details>
+          <summary>¿Puedo pagar con tarjeta sin tener cuenta de PayPal?</summary>
+          <p>En muchos casos sí: PayPal permite pagar como invitado con tarjeta de débito o crédito, sin crear una cuenta de PayPal. La disponibilidad depende de tu país y de PayPal. Si no ves la opción o tienes problemas, escríbenos por Telegram y te ayudamos. Ten en cuenta que, para pagar desde el carrito, puede pedirse iniciar sesión en esta tienda; esa cuenta es distinta de una cuenta de PayPal.</p>
+        </details>
+
+        <details>
+          <summary>¿Cómo funcionan las devoluciones?</summary>
+          <p>Puedes solicitar una devolución contactando con soporte dentro de las primeras <span data-horas="devolucion">24</span> horas desde la compra. Pasado ese plazo no se realizan devoluciones.</p>
+        </details>
       </div>
     </section>
 
@@ -400,6 +478,22 @@
       <div id="lista-pedidos"></div>
     </div>
   </dialog>
+
+  <!-- Detalle de producto -->
+  <dialog id="dlg-detalle" class="detalle" aria-labelledby="titulo-detalle">
+    <div class="dlg-cab">
+      <h2 id="titulo-detalle">Producto</h2>
+      <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="dlg-cuerpo detalle-cuerpo" id="detalle-cuerpo"></div>
+  </dialog>
+
+  <!-- Aviso al añadir al carrito -->
+  <div class="toast" id="toast">
+    <span>Añadido al carrito</span>
+    <button type="button" id="toast-ver">Ver carrito</button>
+  </div>
+  <p class="sr-solo" id="toast-sr" role="status" aria-live="polite"></p>
 
   <script>
     /* =====================================================================
@@ -526,13 +620,20 @@
       anadir.className = "boton";
       anadir.textContent = "Añadir al carrito";
       anadir.setAttribute("aria-label", "Añadir al carrito: " + p.nombre);
-      anadir.onclick = function () { agregar(p.id); abrirCarrito(); };
+      anadir.onclick = function () { agregar(p.id); mostrarToast(p.nombre); };
 
       const acciones = document.createElement("div");
       acciones.className = "acciones";
       acciones.append(anadir, boton);
 
-      cuerpo.append(h3, desc, precio, acciones);
+      const detalles = document.createElement("button");
+      detalles.type = "button";
+      detalles.className = "enlace-btn ver-detalles";
+      detalles.textContent = "Ver detalles";
+      detalles.setAttribute("aria-label", "Ver detalles: " + p.nombre);
+      detalles.onclick = function () { abrirDetalle(p); };
+
+      cuerpo.append(h3, desc, precio, acciones, detalles);
       art.append(cajaImg, cuerpo);
       return art;
     }
@@ -556,7 +657,12 @@
 
     const $ = function (id) { return document.getElementById(id); };
     const prod = function (n) { return PRODUCTOS.find(function (p) { return p.id === n; }); };
-    const totalCarrito = function () { return carrito.reduce(function (s, l) { return s + prod(l.n).precio * l.q; }, 0); };
+    const totalCarrito = function () {
+      return carrito.reduce(function (s, l) {
+        const p = prod(l.n);
+        return p ? s + p.precio * l.q : s;   // ignora productos que ya no existen
+      }, 0);
+    };
 
     function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(carrito)); } catch (e) {} }
 
@@ -593,6 +699,76 @@
     $("cerrar-carrito").onclick = cerrarCarrito;
     $("velo").onclick = cerrarCarrito;
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarCarrito(); });
+
+    /* ---------------- AVISO (TOAST) AL AÑADIR ---------------- */
+    let temporizadorToast = null;
+    function ocultarToast() { clearTimeout(temporizadorToast); $("toast").classList.remove("visible"); }
+    function mostrarToast(nombre) {
+      clearTimeout(temporizadorToast);
+      $("toast").classList.add("visible");
+      $("toast-sr").textContent = "";
+      setTimeout(function () { $("toast-sr").textContent = (nombre ? nombre + ": " : "") + "añadido al carrito"; }, 60);
+      temporizadorToast = setTimeout(ocultarToast, 4000);
+    }
+    $("toast").addEventListener("mouseenter", function () { clearTimeout(temporizadorToast); });
+    $("toast").addEventListener("mouseleave", function () {
+      if ($("toast").classList.contains("visible")) temporizadorToast = setTimeout(ocultarToast, 2500);
+    });
+    $("toast-ver").onclick = function () { ocultarToast(); abrirCarrito(); ultimoFoco = $("abrir-carrito"); };
+
+    /* ---------------- DETALLE DE PRODUCTO ---------------- */
+    function abrirDetalle(p) {
+      const d = $("dlg-detalle");
+      $("titulo-detalle").textContent = p.nombre;
+      const cuerpo = $("detalle-cuerpo");
+      cuerpo.textContent = "";
+
+      const caja = document.createElement("div");
+      caja.className = "detalle-img";
+      const ponerInicial = function () {
+        caja.textContent = p.nombre.charAt(0).toUpperCase();
+        caja.setAttribute("role", "img");
+        caja.setAttribute("aria-label", p.nombre);
+      };
+      if (p.imagen) {
+        const img = document.createElement("img");
+        img.src = p.imagen; img.alt = p.nombre; img.width = 640; img.height = 480;
+        img.onerror = ponerInicial;
+        caja.appendChild(img);
+      } else ponerInicial();
+
+      const desc = document.createElement("p");
+      desc.className = "detalle-desc";
+      desc.textContent = p.descripcion;
+
+      const precio = document.createElement("p");
+      precio.className = "detalle-precio";
+      precio.textContent = formato.format(p.precio);
+
+      const anadir = document.createElement("button");
+      anadir.type = "button";
+      anadir.className = "boton";
+      anadir.textContent = "Añadir al carrito";
+      anadir.setAttribute("aria-label", "Añadir al carrito: " + p.nombre);
+      anadir.onclick = function () { agregar(p.id); d.close(); mostrarToast(p.nombre); };
+
+      const comprar = document.createElement("a");
+      comprar.className = "boton boton--sec";
+      comprar.href = p.paypal;
+      comprar.target = "_blank";
+      comprar.rel = "noopener noreferrer";
+      comprar.textContent = "Comprar ahora";
+      comprar.setAttribute("aria-label", "Comprar ahora: " + p.nombre);
+      comprar.onclick = function (e) { if (aceptado) return; e.preventDefault(); d.close(); pedirAceptacion(p.paypal); };
+
+      const acciones = document.createElement("div");
+      acciones.className = "acciones";
+      acciones.append(anadir, comprar);
+
+      cuerpo.append(caja, desc, precio, acciones);
+      if (!d.open) d.showModal();
+    }
+    $("dlg-detalle").addEventListener("click", function (e) { if (e.target === $("dlg-detalle")) $("dlg-detalle").close(); });
 
     function renderCarrito() {
       carrito = carrito.filter(function (l) { return prod(l.n); });   // quita productos que ya no existen
@@ -671,12 +847,46 @@
       }
     }
 
+    function copiarTexto(texto) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(texto);
+      return new Promise(function (ok, fallo) {
+        const previo = document.activeElement;
+        const t = document.createElement("textarea");
+        t.value = texto; t.setAttribute("readonly", "");
+        t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        let bien = false;
+        try { bien = document.execCommand("copy"); } catch (e) { bien = false; }
+        t.remove();
+        if (previo && previo.focus) previo.focus();
+        if (bien) ok(); else fallo();
+      });
+    }
+
     function mostrarConfirmacion(idPedido, registrado) {
       const c = $("confirmacion");
       c.textContent = "";
       const h = document.createElement("h3"); h.textContent = "¡Gracias por tu compra!";
       const p1 = document.createElement("p");
-      p1.textContent = "Hemos recibido tu pago. Tu número de pedido es " + idPedido + ". PayPal te enviará el recibo por correo.";
+      const num = document.createElement("strong");
+      num.className = "id-pedido";
+      num.textContent = idPedido;
+      const copiar = document.createElement("button");
+      copiar.type = "button";
+      copiar.className = "copiar-id";
+      copiar.textContent = "Copiar ID";
+      copiar.setAttribute("aria-label", "Copiar número de pedido");
+      copiar.setAttribute("aria-live", "polite");
+      copiar.onclick = function () {
+        copiarTexto(String(idPedido)).then(function () {
+          copiar.textContent = "¡Copiado!";
+        }).catch(function () {
+          copiar.textContent = "No se pudo copiar";
+        }).then(function () {
+          setTimeout(function () { copiar.textContent = "Copiar ID"; }, 2000);
+        });
+      };
+      p1.append("Hemos recibido tu pago. Tu número de pedido es ", num, ".", copiar, " PayPal te enviará el recibo por correo.");
       const p2 = document.createElement("p");
       p2.textContent = "Procesaremos tu pedido en un máximo de " + HORAS_PROCESAMIENTO + " horas y lo recibirás, como máximo, en " + HORAS_ENTREGA + " horas.";
       c.append(h, p1, p2);
@@ -1112,12 +1322,28 @@
     }
 
     async function tabPedidos(cont) {
+      const buscar = entrada("search", "", { placeholder: "Correo del cliente o ID de pedido de PayPal", autocomplete: "off" });
+      const cajaBuscar = campoAdm("Buscar pedido", buscar);
+      cajaBuscar.classList.add("oculto");
+      const sinRes = el("p", "msg oculto", "Ningún pedido coincide con la búsqueda.");
       const lista = el("div", "msg", "Cargando pedidos...");
-      cont.appendChild(lista);
+      const registros = [];   // [{ caja, txt }] para filtrar en tiempo real
+      cont.append(cajaBuscar, lista, sinRes);
       const r = await sb.from("pedidos").select("*").order("creado_en", { ascending: false }).limit(100);
       lista.textContent = ""; lista.className = "";
       if (r.error) { lista.appendChild(el("p", "msg error", "No se pudieron cargar los pedidos. ¿Ejecutaste ajustes.sql?")); return; }
       if (!r.data.length) { lista.appendChild(el("p", "msg", "Todavía no hay pedidos.")); return; }
+      cajaBuscar.classList.remove("oculto");
+      buscar.oninput = function () {
+        const q = buscar.value.trim().toLowerCase();
+        let visibles = 0;
+        registros.forEach(function (x) {
+          const ok = !q || x.txt.indexOf(q) > -1;
+          x.caja.classList.toggle("oculto", !ok);
+          if (ok) visibles++;
+        });
+        sinRes.classList.toggle("oculto", visibles > 0);
+      };
       r.data.forEach(function (p) {
         const caja = el("div", "pedido");
         const fila = el("div", "fila");
@@ -1145,6 +1371,7 @@
         };
         caja.append(campoAdm("Estado", estado), campoAdm("Enlace de entrega para el cliente", url), msg, g);
         lista.appendChild(caja);
+        registros.push({ caja: caja, txt: ((p.email || "") + " " + (p.paypal_order_id || "")).toLowerCase() });
       });
     }
     $("btn-ajustes").onclick = abrirAdmin;
