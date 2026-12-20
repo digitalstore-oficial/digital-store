@@ -371,6 +371,56 @@
 
     dialog { border-radius: 16px; box-shadow: 0 24px 60px rgba(15,23,42,.35); }
 
+    /* ===== Móvil (hasta 640px) ===== */
+    @media (max-width: 640px) {
+      /* 1. Cabecera en una sola línea */
+      header.sitio .contenedor { padding-block: .75rem; gap: .5rem; flex-wrap: nowrap; }
+      header.sitio .marca { font-size: 1.05rem; white-space: nowrap; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+      header.sitio nav { gap: .35rem; flex-wrap: nowrap; flex: none; }
+      header.sitio nav .enl { margin-inline: .25rem; }
+      header.sitio .carrito-btn { padding: .4rem .65rem; font-size: .8rem; gap: .35rem; white-space: nowrap; }
+      header.sitio .carrito-btn--sec { padding: calc(.4rem - 2px) calc(.65rem - 2px); }
+      header.sitio .carrito-btn .contador { min-width: 1.2rem; font-size: .72rem; }
+
+      /* 2. Hero centrado y con más aire */
+      .hero { padding-block: 2.5rem 1.75rem; text-align: center; }
+      .hero h1 { font-size: clamp(2rem, 9.5vw, 2.5rem); margin-inline: auto; }
+      .hero p { margin-inline: auto; font-size: 1rem; }
+      .insignia { justify-content: center; text-align: center; max-width: 100%; border-radius: 16px; line-height: 1.35; }
+      .hero .hero-cta { margin-top: 1.5rem; padding: .75rem 1.5rem; font-size: .95rem; }
+      .hero .hero-cta svg { width: 16px; height: 16px; }
+
+      /* Barra de ventajas: sin caja pesada, centrada y discreta */
+      .info-compra { padding-block: 0; }
+      .info-compra ul {
+        background: transparent; border: 0; border-block: 1px solid var(--borde); border-radius: 0;
+        padding: .85rem .25rem; gap: .4rem; align-items: center; font-size: .82rem;
+      }
+      .info-compra li { justify-content: center; text-align: center; }
+      .info-compra li svg { width: 16px; height: 16px; }
+
+      /* 4. Más respiro antes de los productos */
+      .productos { padding-block: 2.25rem 3.5rem; }
+      .productos h2 { margin-bottom: 1.25rem; }
+      .rejilla { gap: 1.4rem; }
+
+      /* 3. Botón flotante de Telegram: círculo compacto solo con icono */
+      .flotante {
+        width: 48px; height: 48px; padding: 0; justify-content: center; gap: 0;
+        border-radius: 50%; right: .9rem;
+        bottom: calc(.9rem + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 4px 14px rgba(29,78,216,.32);
+      }
+      .flotante svg { width: 22px; height: 22px; }
+      .flotante .flotante-txt { display: none; }
+    }
+    @media (max-width: 400px) {
+      header.sitio .marca { font-size: 1rem; }
+      header.sitio nav { gap: .3rem; }
+      header.sitio .carrito-btn { padding: .38rem .55rem; font-size: .76rem; }
+      header.sitio .carrito-btn--sec { padding: calc(.38rem - 2px) calc(.55rem - 2px); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .boton, .velo, .panel, .toast, .tarjeta, .tarjeta .imagen img { transition: none; }
@@ -532,7 +582,7 @@
     </div>
   </footer>
 
-  <a class="flotante" data-telegram href="#soporte" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>¿Dudas? Telegram</a>
+  <a class="flotante" data-telegram href="#soporte" target="_blank" rel="noopener noreferrer" aria-label="Soporte por Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span class="flotante-txt">¿Dudas? Telegram</span></a>
 
   <!-- Carrito -->
   <div class="velo" id="velo"></div>
