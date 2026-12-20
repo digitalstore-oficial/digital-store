@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>¡Gracias por tu compra! | Digital Store</title>
+  <style>
+    :root { --fondo:#fff; --texto:#111; --suave:#5b6270; --acento:#1d4ed8; --acento2:#1e3a8a; --borde:#e3e6ec; --sup:#f5f7fb; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.6; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; }
+    main { width: min(560px, 100%); border: 1px solid var(--borde); border-radius: 12px; background: var(--sup); padding: clamp(1.5rem, 5vw, 2.5rem); }
+    h1 { font-size: clamp(1.6rem, 5vw, 2.1rem); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1rem; }
+    p { color: var(--suave); margin-bottom: .9rem; }
+    .acciones { display: flex; flex-direction: column; gap: .6rem; margin-top: 1.2rem; }
+    a.boton { display: block; text-align: center; text-decoration: none; font-weight: 700; padding: .8rem 1rem; border-radius: 8px; background: var(--acento); color: #fff; }
+    a.boton:hover { background: var(--acento2); }
+    a.sec { background: transparent; color: var(--texto); border: 2px solid var(--texto); padding: calc(.8rem - 2px) 1rem; }
+    a.sec:hover { background: var(--texto); }
+    :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>¡Gracias por tu compra!</h1>
+    <p>Hemos recibido tu pago. PayPal te enviará el recibo por correo.</p>
+    <!-- Para cambiar las horas, edita los números de la siguiente línea -->
+    <p>Procesaremos tu pedido en un máximo de <strong>12 horas</strong> y lo recibirás, como máximo, en <strong>24 horas</strong>.</p>
+    <p>Si tienes cualquier duda, ponte en contacto con nuestro soporte oficial.</p>
+    <div class="acciones">
+      <!-- Si cambias tu enlace de Telegram, edítalo aquí -->
+      <a class="boton" href="https://t.me/Soportecuentasdigitales_bot" target="_blank" rel="noopener noreferrer">Contactar con soporte</a>
+      <a class="boton sec" href="./">Volver a la tienda</a>
+    </div>
+  </main>
+</body>
+</html>

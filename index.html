@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ===== SEO: cambia TU-USUARIO y TU-REPOSITORIO por los tuyos ===== -->
+  <title>Digital Store | Productos digitales exclusivos</title>
+  <meta name="description" content="Productos digitales exclusivos y recursos listos para descargar. Compra de forma segura con PayPal.">
+  <link rel="canonical" href="https://TU-USUARIO.github.io/TU-REPOSITORIO/">
+
+  <!-- Open Graph (vista previa al compartir en redes) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Digital Store | Productos digitales exclusivos">
+  <meta property="og:description" content="Productos digitales exclusivos y recursos listos para descargar. Compra de forma segura con PayPal.">
+  <meta property="og:url" content="https://TU-USUARIO.github.io/TU-REPOSITORIO/">
+  <meta property="og:image" content="https://TU-USUARIO.github.io/TU-REPOSITORIO/imagenes/producto1.jpg">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <style>
+    :root {
+      /* COLORES: cambia estos valores para personalizar la tienda */
+      --fondo: #ffffff;
+      --texto: #111111;
+      --texto-suave: #5b6270;
+      --acento: #1d4ed8;        /* azul */
+      --acento-oscuro: #1e3a8a;
+      --borde: #e3e6ec;
+      --superficie: #f5f7fb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+    a { color: var(--acento); }
+    :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+
+    .contenedor { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+    header.sitio { border-bottom: 1px solid var(--borde); }
+    header.sitio .contenedor {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-block: 1rem; gap: 1rem;
+    }
+    .marca { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; text-decoration: none; color: var(--texto); }
+    .marca span { color: var(--acento); }
+    header.sitio nav a { font-size: .95rem; text-decoration: none; color: var(--texto-suave); }
+    header.sitio nav a:hover { color: var(--acento); }
+
+    .hero { padding-block: clamp(3rem, 9vw, 6rem) clamp(2rem, 5vw, 3rem); }
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      line-height: 1.08; letter-spacing: -0.03em; font-weight: 800;
+      max-width: 16ch;
+    }
+    .hero p { margin-top: 1.1rem; max-width: 52ch; color: var(--texto-suave); font-size: 1.1rem; }
+
+    .productos { padding-block: 1rem 4rem; }
+    .productos h2 { font-size: 1.5rem; letter-spacing: -0.01em; margin-bottom: 1.5rem; }
+    .rejilla {
+      display: grid; gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    @media (min-width: 1000px) { .rejilla { grid-template-columns: repeat(4, 1fr); } }
+
+    .tarjeta {
+      display: flex; flex-direction: column;
+      border: 1px solid var(--borde); border-radius: 10px;
+      background: var(--fondo); overflow: hidden;
+    }
+    .tarjeta .imagen {
+      aspect-ratio: 4 / 3; background: var(--superficie);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; font-weight: 800; color: var(--acento);
+    }
+    .tarjeta img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tarjeta .cuerpo { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; flex: 1; gap: .5rem; }
+    .tarjeta h3 { font-size: 1.1rem; line-height: 1.3; }
+    .tarjeta .descripcion { color: var(--texto-suave); font-size: .95rem; flex: 1; }
+    .tarjeta .precio { font-size: 1.5rem; font-weight: 800; margin-top: .4rem; }
+    .boton {
+      display: inline-block; text-align: center; text-decoration: none;
+      background: var(--texto); color: #fff; font-weight: 700;
+      padding: .8rem 1rem; border-radius: 8px; margin-top: .6rem;
+      transition: background-color .15s;
+    }
+    .boton:hover { background: var(--acento); color: #fff; }
+    .boton:active { background: var(--acento-oscuro); }
+
+    .confianza { background: var(--superficie); padding-block: 2.5rem; }
+    .confianza h2 { font-size: 1.25rem; margin-bottom: .6rem; }
+    .confianza p { color: var(--texto-suave); max-width: 60ch; }
+
+    footer.sitio { border-top: 1px solid var(--borde); padding-block: 2rem; font-size: .92rem; color: var(--texto-suave); }
+    footer.sitio .contenedor { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; }
+
+    .acciones { display: flex; flex-direction: column; gap: .5rem; margin-top: .6rem; }
+    .acciones .boton { margin-top: 0; border: 2px solid var(--texto); font: inherit; font-weight: 700; cursor: pointer; }
+    .boton--sec { background: transparent; color: var(--texto); }
+    .boton--sec:hover { background: var(--acento); border-color: var(--acento); color: #fff; }
+    .boton--telegram { background: var(--acento); }
+    .boton--telegram:hover { background: var(--acento-oscuro); }
+
+    /* Cabecera y botón del carrito */
+    header.sitio nav { display: flex; align-items: center; gap: 1.2rem; }
+    .carrito-btn {
+      position: relative; display: inline-flex; align-items: center; gap: .45rem;
+      background: var(--texto); color: #fff; border: 0; border-radius: 8px;
+      padding: .5rem .9rem; font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer;
+    }
+    .carrito-btn:hover { background: var(--acento); }
+    .carrito-btn .contador {
+      background: #fff; color: var(--texto); border-radius: 999px;
+      min-width: 1.4rem; padding: 0 .35rem; font-size: .8rem; text-align: center;
+    }
+
+    /* Panel lateral del carrito */
+    .velo { position: fixed; inset: 0; background: rgba(0,0,0,.45); opacity: 0; visibility: hidden; transition: opacity .2s; z-index: 40; }
+    .velo.abierto { opacity: 1; visibility: visible; }
+    .panel {
+      position: fixed; top: 0; right: 0; height: 100%; width: min(420px, 100%);
+      background: var(--fondo); z-index: 50; display: flex; flex-direction: column;
+      transform: translateX(100%); visibility: hidden; transition: transform .25s, visibility .25s;
+      box-shadow: -8px 0 30px rgba(0,0,0,.15);
+    }
+    .panel.abierto { transform: none; visibility: visible; }
+    .panel header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.2rem; border-bottom: 1px solid var(--borde); }
+    .panel header h2 { font-size: 1.2rem; }
+    .cerrar { background: none; border: 0; font-size: 1.8rem; line-height: 1; cursor: pointer; color: var(--texto); padding: .2rem .5rem; }
+    .panel .contenido { flex: 1; overflow-y: auto; padding: 1rem 1.2rem; }
+    .vacio { color: var(--texto-suave); padding-block: 2rem; text-align: center; }
+    .linea { display: grid; grid-template-columns: 56px 1fr auto; gap: .8rem; align-items: center; padding-block: .8rem; border-bottom: 1px solid var(--borde); }
+    .linea .mini { width: 56px; height: 56px; border-radius: 8px; background: var(--superficie); color: var(--acento); font-weight: 800; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .linea .mini img { width: 100%; height: 100%; object-fit: cover; }
+    .linea .nombre { font-weight: 700; font-size: .95rem; line-height: 1.3; }
+    .linea .unidad { color: var(--texto-suave); font-size: .85rem; }
+    .cantidad { display: inline-flex; align-items: center; gap: .3rem; margin-top: .3rem; }
+    .cantidad button { width: 1.8rem; height: 1.8rem; border: 1px solid var(--borde); background: var(--fondo); border-radius: 6px; font-size: 1rem; cursor: pointer; color: var(--texto); }
+    .cantidad button:hover { border-color: var(--acento); color: var(--acento); }
+    .linea .subtotal { font-weight: 800; text-align: right; }
+    .quitar { background: none; border: 0; color: var(--texto-suave); font-size: .8rem; text-decoration: underline; cursor: pointer; display: block; margin-top: .3rem; margin-left: auto; }
+    .panel footer { padding: 1rem 1.2rem 1.3rem; border-top: 1px solid var(--borde); }
+    .total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 800; margin-bottom: .8rem; }
+    .alternativo { display: grid; gap: .5rem; }
+    .alternativo .boton { margin: 0; }
+    .confirmacion { background: var(--superficie); border-radius: 10px; padding: 1.2rem; }
+    .confirmacion h3 { margin-bottom: .5rem; }
+    .confirmacion p + p { margin-top: .6rem; }
+    .oculto { display: none !important; }
+
+    /* Soporte */
+    .soporte { padding-block: 3.5rem; }
+    .soporte h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+    .soporte p { color: var(--texto-suave); margin: .5rem 0 1.2rem; max-width: 52ch; }
+    .soporte .boton { margin-top: 0; }
+    .flotante {
+      position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+      z-index: 30; background: var(--acento); color: #fff; text-decoration: none; font-weight: 700;
+      padding: .75rem 1.1rem; border-radius: 999px; box-shadow: 0 6px 20px rgba(29,78,216,.35);
+    }
+    .flotante:hover { background: var(--acento-oscuro); color: #fff; }
+
+    button.boton { border: 0; font: inherit; font-weight: 700; cursor: pointer; width: 100%; }
+    .carrito-btn--sec { background: transparent; color: var(--texto); border: 2px solid var(--texto); padding: calc(.5rem - 2px) calc(.9rem - 2px); }
+    .carrito-btn--sec:hover { background: var(--acento); border-color: var(--acento); color: #fff; }
+
+    dialog { border: 0; border-radius: 12px; padding: 0; width: min(460px, calc(100% - 2rem)); max-height: 90vh; color: var(--texto); background: var(--fondo); margin: auto; }
+    dialog::backdrop { background: rgba(0,0,0,.5); }
+    .dlg-cab { display: flex; justify-content: space-between; align-items: center; padding: .9rem 1.2rem; border-bottom: 1px solid var(--borde); }
+    .dlg-cab h2 { font-size: 1.2rem; }
+    .dlg-cuerpo { padding: 1.2rem; overflow-y: auto; max-height: calc(90vh - 4rem); }
+    .campo { display: grid; gap: .3rem; margin-bottom: .9rem; }
+    .campo label { font-weight: 700; font-size: .9rem; }
+    .campo input { font: inherit; padding: .7rem .8rem; border: 1px solid var(--borde); border-radius: 8px; width: 100%; }
+    .enlaces-auth { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: 1rem; }
+    .enlace-btn { background: none; border: 0; color: var(--acento); font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; padding: 0; }
+    .msg { font-size: .9rem; color: var(--texto-suave); margin-bottom: .8rem; }
+    .msg.error { color: #b91c1c; }
+    .pedido { border: 1px solid var(--borde); border-radius: 10px; padding: 1rem; margin-top: .8rem; }
+    .pedido .fila { display: flex; justify-content: space-between; gap: .6rem; font-weight: 700; }
+    .pedido .fecha { color: var(--texto-suave); font-size: .85rem; }
+    .pedido ul { list-style: none; margin: .5rem 0; color: var(--texto-suave); font-size: .92rem; }
+    .pedido .nota { font-size: .9rem; color: var(--texto-suave); margin-top: .4rem; }
+    .pedido .boton { display: inline-block; width: auto; margin-top: .6rem; }
+    .etiqueta { font-size: .78rem; font-weight: 700; padding: .1rem .6rem; border-radius: 999px; background: var(--superficie); }
+
+    .info-compra { padding-block: 0 1.5rem; }
+    .info-compra ul { list-style: none; display: grid; gap: .8rem; grid-template-columns: 1fr; border: 1px solid var(--borde); border-radius: 10px; background: var(--superficie); padding: 1rem 1.2rem; font-size: .95rem; }
+    @media (min-width: 640px) { .info-compra ul { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1000px) { .info-compra ul { grid-template-columns: repeat(4, 1fr); } }
+    .politicas { padding-block: 3rem; border-top: 1px solid var(--borde); }
+    .politicas h2 { font-size: 1.5rem; letter-spacing: -0.01em; margin-bottom: .6rem; }
+    .politicas h3 { font-size: 1.05rem; margin: 1.3rem 0 .3rem; }
+    .politicas p { color: var(--texto-suave); max-width: 65ch; }
+    .chk-terminos { display: flex; gap: .6rem; align-items: flex-start; font-size: .85rem; color: var(--texto-suave); margin-bottom: .8rem; cursor: pointer; }
+    .chk-terminos input { width: 1.15rem; height: 1.15rem; flex: none; margin-top: .2rem; }
+    button.boton:disabled { opacity: .5; cursor: not-allowed; }
+    header.sitio nav { flex-wrap: wrap; justify-content: flex-end; }
+    dialog.ancho { width: min(860px, calc(100% - 1.5rem)); }
+    .tabs { display: flex; gap: .4rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .tab { font: inherit; font-weight: 700; padding: .5rem 1rem; border: 2px solid var(--texto); background: transparent; color: var(--texto); border-radius: 8px; cursor: pointer; }
+    .tab[aria-selected="true"] { background: var(--texto); color: #fff; }
+    .campo2 { display: grid; gap: .3rem; margin-bottom: .8rem; font-weight: 700; font-size: .9rem; }
+    .campo2 input, .campo2 textarea, .campo2 select { font: inherit; font-weight: 400; padding: .6rem .7rem; border: 1px solid var(--borde); border-radius: 8px; width: 100%; background: var(--fondo); color: var(--texto); }
+    .campo2 input[type="checkbox"] { width: auto; }
+    .chk { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .9rem; margin-bottom: .8rem; }
+    .dos { display: grid; gap: 0 1rem; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .dos { grid-template-columns: 1fr 1fr; } }
+    .botones { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+    .botones .boton { width: auto; margin: 0; padding: .6rem 1.2rem; }
+    .peligro { background: transparent; color: #b91c1c; border: 2px solid #b91c1c !important; }
+    .peligro:hover { background: #b91c1c; color: #fff; }
+    @media (max-width: 560px) { header.sitio nav .enl { display: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .boton, .velo, .panel { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sitio">
+    <div class="contenedor">
+      <a class="marca" id="marca" href="#inicio">Digital <span>Store</span></a>
+      <nav aria-label="Principal">
+        <a class="enl" href="#productos">Productos</a>
+        <a class="enl" href="#soporte">Soporte</a>
+        <button class="carrito-btn carrito-btn--sec oculto" id="btn-ajustes" type="button">Ajustes</button>
+        <button class="carrito-btn carrito-btn--sec oculto" id="btn-cuenta" type="button">Entrar</button>
+        <button class="carrito-btn" id="abrir-carrito" type="button" aria-label="Abrir carrito">
+          Carrito <span class="contador" id="contador">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="contenedor">
+        <h1 id="titulo-tienda">Digital Store</h1>
+        <p id="descripcion-tienda"></p>
+      </div>
+    </section>
+
+    <section class="info-compra" aria-label="Condiciones de compra">
+      <div class="contenedor">
+        <ul>
+          <li><strong>Procesamiento:</strong> hasta <span data-horas="procesamiento">12</span> horas desde el pago.</li>
+          <li><strong>Entrega:</strong> máximo <span data-horas="entrega">24</span> horas.</li>
+          <li><strong>Devoluciones:</strong> solo durante las primeras <span data-horas="devolucion">24</span> horas.</li>
+          <li><strong>Garantía:</strong> los productos no tienen garantía.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="productos" id="productos">
+      <div class="contenedor">
+        <h2>Nuestros productos</h2>
+        <div class="rejilla" id="rejilla"></div>
+      </div>
+    </section>
+
+    <section class="confianza">
+      <div class="contenedor">
+        <h2>Pago seguro con PayPal</h2>
+        <p>Al pulsar “Comprar ahora” se abrirá PayPal en una pestaña nueva. Pagas allí, sin compartir tus datos bancarios con nosotros. ¿Dudas con tu compra? Escríbenos.</p>
+      </div>
+    </section>
+    <section class="politicas" id="politicas">
+      <div class="contenedor">
+        <h2>Condiciones de compra</h2>
+
+        <h3>Tiempo de procesamiento y entrega</h3>
+        <p>Procesamos tu pedido en un máximo de <span data-horas="procesamiento">12</span> horas desde que se confirma el pago. El tiempo máximo de entrega es de <span data-horas="entrega">24</span> horas.</p>
+
+        <h3>Política de devoluciones</h3>
+        <p>Puedes solicitar una devolución contactando con soporte dentro de las primeras <span data-horas="devolucion">24</span> horas desde la compra. Pasadas las <span data-horas="devolucion">24</span> horas no se realizan devoluciones.</p>
+
+        <h3>Garantía</h3>
+        <p>Los productos no tienen garantía.</p>
+
+        <h3>¿Tienes alguna duda?</h3>
+        <p>Cualquier duda sobre tu compra, escríbenos a nuestro soporte oficial por Telegram.</p>
+      </div>
+    </section>
+
+    <section class="soporte" id="soporte">
+      <div class="contenedor">
+        <h2>Soporte Oficial Cuentas Digitales Pro</h2>
+        <p>¿Tienes alguna pregunta? Estamos para ayudarte.</p>
+        <a class="boton boton--telegram" data-telegram href="#soporte" target="_blank" rel="noopener noreferrer">Escribir por Telegram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitio">
+    <div class="contenedor">
+      <span>© <span id="anio"></span> <span id="nombre-pie">Digital Store</span>. Todos los derechos reservados.</span>
+      <a href="#politicas">Devoluciones y garantía</a>
+      <span>Soporte: <a id="correo" href="#"></a> · <a data-telegram href="#soporte" target="_blank" rel="noopener noreferrer">Telegram</a></span>
+    </div>
+  </footer>
+
+  <a class="flotante" data-telegram href="#soporte" target="_blank" rel="noopener noreferrer">¿Dudas? Telegram</a>
+
+  <!-- Carrito -->
+  <div class="velo" id="velo"></div>
+  <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="titulo-carrito" aria-hidden="true">
+    <header>
+      <h2 id="titulo-carrito">Tu carrito</h2>
+      <button class="cerrar" id="cerrar-carrito" type="button" aria-label="Cerrar carrito">&times;</button>
+    </header>
+    <div class="contenido" id="contenido-carrito">
+      <div id="lista-carrito"></div>
+      <div id="confirmacion" class="confirmacion oculto"></div>
+    </div>
+    <footer id="pie-carrito">
+      <div class="total"><span>Total</span><span id="total-carrito">0</span></div>
+      <label class="chk-terminos">
+        <input type="checkbox" id="acepto">
+        <span>He leído y acepto las <a href="#politicas" id="ver-politicas">condiciones de compra</a>: entrega máxima de <span data-horas="entrega">24</span> horas, devoluciones solo durante las primeras <span data-horas="devolucion">24</span> horas y sin garantía.</span>
+      </label>
+      <p class="msg error oculto" id="error-terminos" role="alert">Marca la casilla para poder pagar.</p>
+      <div id="aviso-login" class="oculto">
+        <p class="msg">Inicia sesión para pagar y guardar tu pedido en tu cuenta.</p>
+        <button class="boton" id="login-carrito" type="button">Entrar o crear cuenta</button>
+      </div>
+      <div id="paypal-contenedor"></div>
+      <div id="pago-alternativo" class="alternativo"></div>
+    </footer>
+  </aside>
+
+  <!-- Aceptación de condiciones (para "Comprar ahora") -->
+  <dialog id="dlg-terminos" aria-labelledby="titulo-terminos">
+    <div class="dlg-cab">
+      <h2 id="titulo-terminos">Antes de pagar</h2>
+      <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="dlg-cuerpo">
+      <label class="chk-terminos">
+        <input type="checkbox" id="acepto2">
+        <span>He leído y acepto las <a href="#politicas" id="ver-politicas2">condiciones de compra</a>: entrega máxima de <span data-horas="entrega">24</span> horas, devoluciones solo durante las primeras <span data-horas="devolucion">24</span> horas y sin garantía.</span>
+      </label>
+      <button class="boton" id="continuar-pago" type="button" disabled>Continuar a PayPal</button>
+    </div>
+  </dialog>
+
+  <!-- Ventana de acceso / registro -->
+  <dialog id="dlg-auth" aria-labelledby="titulo-auth">
+    <div class="dlg-cab">
+      <h2 id="titulo-auth">Entrar</h2>
+      <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="dlg-cuerpo">
+      <form id="form-auth" novalidate>
+        <div class="campo" id="campo-email">
+          <label for="email">Correo electrónico</label>
+          <input id="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="campo" id="campo-pass">
+          <label for="pass">Contraseña</label>
+          <input id="pass" type="password" minlength="8" autocomplete="current-password" required>
+        </div>
+        <p class="msg" id="msg-auth" role="status"></p>
+        <button class="boton" id="auth-enviar" type="submit">Entrar</button>
+      </form>
+      <div class="enlaces-auth" id="enlaces-auth"></div>
+    </div>
+  </dialog>
+
+  <!-- Ajustes de la tienda (solo administrador) -->
+  <dialog id="dlg-admin" class="ancho" aria-labelledby="titulo-admin">
+    <div class="dlg-cab">
+      <h2 id="titulo-admin">Ajustes de la tienda</h2>
+      <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="dlg-cuerpo">
+      <div class="tabs" id="tabs-admin" role="tablist"></div>
+      <div id="panel-admin"></div>
+    </div>
+  </dialog>
+
+  <!-- Ventana "Mi cuenta" con pedidos -->
+  <dialog id="dlg-cuenta" aria-labelledby="titulo-cuenta">
+    <div class="dlg-cab">
+      <h2 id="titulo-cuenta">Mi cuenta</h2>
+      <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="dlg-cuerpo">
+      <p id="cuenta-email" class="msg"></p>
+      <button class="enlace-btn" id="salir" type="button">Cerrar sesión</button>
+      <h3 style="margin-top:1.2rem">Mis pedidos</h3>
+      <div id="lista-pedidos"></div>
+    </div>
+  </dialog>
+
+  <script>
+    /* =====================================================================
+       ZONA EDITABLE — NO NECESITAS SABER PROGRAMAR
+       Cambia solo lo que está entre comillas "..." y respeta las comas.
+       ===================================================================== */
+
+    // NOTA: estos productos y textos son los de RESPALDO. Si activas las cuentas con Supabase,
+    // se editan desde la propia web (botón "Ajustes", solo para ti) y los ven todos los visitantes.
+    let PRODUCTOS = [
+      {
+        // nombre: el título del producto (también se usa como texto "alt" de la imagen)
+        nombre: "Producto 1",
+        // id: identificador interno (p1, p2, p3, p4). NO lo cambies: debe coincidir con la tabla "productos" de Supabase.
+        id: "p1",
+        // precio: solo el número, con punto para decimales (ej. 9.99). La moneda se cambia más abajo.
+        precio: 9.99,
+        // descripcion: una frase corta que explique qué recibe el cliente
+        descripcion: "Descripción corta del producto 1. Cambia este texto por el tuyo.",
+        // imagen: ruta de la imagen dentro de tu repositorio (sube el archivo a la carpeta "imagenes")
+        imagen: "imagenes/producto1.jpg",
+        // paypal: pega aquí tu enlace de pago de PayPal (ej. https://www.paypal.com/ncp/payment/XXXXXXXX)
+        paypal: "https://www.paypal.com/ncp/payment/PEGA-AQUI-TU-ENLACE-1"
+      },
+      {
+        nombre: "Producto 2",
+        id: "p2",
+        precio: 14.99,
+        descripcion: "Descripción corta del producto 2. Cambia este texto por el tuyo.",
+        imagen: "imagenes/producto2.jpg",
+        paypal: "https://www.paypal.com/ncp/payment/PEGA-AQUI-TU-ENLACE-2"
+      },
+      {
+        nombre: "Producto 3",
+        id: "p3",
+        precio: 19.99,
+        descripcion: "Descripción corta del producto 3. Cambia este texto por el tuyo.",
+        imagen: "imagenes/producto3.jpg",
+        paypal: "https://www.paypal.com/ncp/payment/PEGA-AQUI-TU-ENLACE-3"
+      },
+      {
+        nombre: "Producto 4",
+        id: "p4",
+        precio: 24.99,
+        descripcion: "Descripción corta del producto 4. Cambia este texto por el tuyo.",
+        imagen: "imagenes/producto4.jpg",
+        paypal: "https://www.paypal.com/ncp/payment/PEGA-AQUI-TU-ENLACE-4"
+      }
+    ];
+
+    // Moneda de los precios: "USD" (dólares), "EUR" (euros), "MXN" (pesos mexicanos), etc.
+    const MONEDA = "USD";
+    // Nombre de la tienda
+    let NOMBRE_TIENDA = "Digital Store";
+    // Frase que aparece bajo el título principal
+    let DESCRIPCION_TIENDA = "Productos digitales exclusivos y recursos listos para descargar.";
+    // Correo de soporte que aparece en el pie de página
+    let CORREO = "digitalstoree2026@gmail.com";
+    // TIEMPOS Y DEVOLUCIONES (en horas). Cambia el número y se actualiza en toda la web.
+    const HORAS_PROCESAMIENTO = 12;   // tiempo de procesamiento del pedido
+    const HORAS_ENTREGA = 24;         // tiempo máximo de entrega
+    const HORAS_DEVOLUCION = 24;      // plazo para pedir una devolución
+    // Enlace de soporte por Telegram
+    let TELEGRAM = "https://t.me/Soportecuentasdigitales_bot";
+    // CARRITO CON PAGO ÚNICO: pega aquí tu "Client ID" de PayPal (developer.paypal.com → Apps & Credentials → Live).
+    // Mientras tenga el texto de ejemplo, el carrito mostrará un botón de pago PayPal por cada producto.
+    const PAYPAL_CLIENT_ID = "PEGA-AQUI-TU-CLIENT-ID";
+    // CUENTAS DE CLIENTE Y PEDIDOS: datos de tu proyecto Supabase (Project Settings → API).
+    // Son claves públicas, es seguro que estén en la web. Mientras tengan el texto de ejemplo, las cuentas quedan desactivadas.
+    const SUPABASE_URL = "PEGA-AQUI-TU-SUPABASE-URL";
+    const SUPABASE_ANON_KEY = "PEGA-AQUI-TU-ANON-KEY";
+
+    /* =====================================================================
+       FIN DE LA ZONA EDITABLE — no hace falta tocar nada de aquí hacia abajo
+       ===================================================================== */
+
+    const formato = new Intl.NumberFormat("es-ES", { style: "currency", currency: MONEDA });
+
+    function crearTarjeta(p) {
+      const art = document.createElement("article");
+      art.className = "tarjeta";
+
+      const cajaImg = document.createElement("div");
+      cajaImg.className = "imagen";
+      const img = document.createElement("img");
+      img.src = p.imagen;
+      img.alt = p.nombre;              // alt automático con el nombre del producto
+      img.loading = "lazy";
+      img.width = 640; img.height = 480;
+      // Si la imagen no existe, se muestra la inicial del producto en su lugar
+      img.onerror = function () {
+        cajaImg.textContent = p.nombre.charAt(0).toUpperCase();
+        cajaImg.setAttribute("role", "img");
+        cajaImg.setAttribute("aria-label", p.nombre);
+      };
+      cajaImg.appendChild(img);
+      if (!p.imagen) img.onerror();
+
+      const cuerpo = document.createElement("div");
+      cuerpo.className = "cuerpo";
+
+      const h3 = document.createElement("h3");
+      h3.textContent = p.nombre;
+
+      const desc = document.createElement("p");
+      desc.className = "descripcion";
+      desc.textContent = p.descripcion;
+
+      const precio = document.createElement("p");
+      precio.className = "precio";
+      precio.textContent = formato.format(p.precio);
+
+      const boton = document.createElement("a");
+      boton.className = "boton boton--sec";
+      boton.href = p.paypal;
+      boton.target = "_blank";
+      boton.rel = "noopener noreferrer";
+      boton.textContent = "Comprar ahora";
+      boton.setAttribute("aria-label", "Comprar ahora: " + p.nombre);
+      boton.onclick = function (e) { if (aceptado) return; e.preventDefault(); pedirAceptacion(p.paypal); };
+
+      const anadir = document.createElement("button");
+      anadir.type = "button";
+      anadir.className = "boton";
+      anadir.textContent = "Añadir al carrito";
+      anadir.setAttribute("aria-label", "Añadir al carrito: " + p.nombre);
+      anadir.onclick = function () { agregar(p.id); abrirCarrito(); };
+
+      const acciones = document.createElement("div");
+      acciones.className = "acciones";
+      acciones.append(anadir, boton);
+
+      cuerpo.append(h3, desc, precio, acciones);
+      art.append(cajaImg, cuerpo);
+      return art;
+    }
+
+    // (los productos y textos se pintan al final del script)
+
+
+    /* ---------------- CARRITO ---------------- */
+    const CLAVE = "digitalstore_carrito";
+    const CUENTAS = SUPABASE_URL.indexOf("PEGA") === -1 && SUPABASE_ANON_KEY.indexOf("PEGA") === -1;
+    let usuario = null;   // cliente con sesión iniciada
+    let aceptado = false; // ha marcado la casilla de condiciones
+    let destinoPago = ""; // enlace de PayPal pendiente de aceptación
+    let sb = null;        // cliente de Supabase
+    let carrito = [];   // [{ n: "nombre del producto", q: cantidad }]
+    try {
+      carrito = (JSON.parse(localStorage.getItem(CLAVE)) || []).filter(function (l) {
+        return l.q > 0;
+      });
+    } catch (e) { carrito = []; }
+
+    const $ = function (id) { return document.getElementById(id); };
+    const prod = function (n) { return PRODUCTOS.find(function (p) { return p.id === n; }); };
+    const totalCarrito = function () { return carrito.reduce(function (s, l) { return s + prod(l.n).precio * l.q; }, 0); };
+
+    function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(carrito)); } catch (e) {} }
+
+    function agregar(n) {
+      const l = carrito.find(function (x) { return x.n === n; });
+      if (l) l.q++; else carrito.push({ n: n, q: 1 });
+      cambioCarrito();
+    }
+    function cambiar(n, d) {
+      const l = carrito.find(function (x) { return x.n === n; });
+      if (!l) return;
+      l.q += d;
+      if (l.q < 1) carrito = carrito.filter(function (x) { return x.n !== n; });
+      cambioCarrito();
+    }
+    function quitar(n) { carrito = carrito.filter(function (x) { return x.n !== n; }); cambioCarrito(); }
+    function cambioCarrito() { guardar(); $("confirmacion").classList.add("oculto"); renderCarrito(); }
+
+    let ultimoFoco = null;
+    function abrirCarrito() {
+      ultimoFoco = document.activeElement;
+      $("velo").classList.add("abierto");
+      $("panel").classList.add("abierto");
+      $("panel").setAttribute("aria-hidden", "false");
+      $("cerrar-carrito").focus();
+    }
+    function cerrarCarrito() {
+      $("velo").classList.remove("abierto");
+      $("panel").classList.remove("abierto");
+      $("panel").setAttribute("aria-hidden", "true");
+      if (ultimoFoco) ultimoFoco.focus();
+    }
+    $("abrir-carrito").onclick = abrirCarrito;
+    $("cerrar-carrito").onclick = cerrarCarrito;
+    $("velo").onclick = cerrarCarrito;
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarCarrito(); });
+
+    function renderCarrito() {
+      carrito = carrito.filter(function (l) { return prod(l.n); });   // quita productos que ya no existen
+      const lista = $("lista-carrito");
+      lista.textContent = "";
+      const unidades = carrito.reduce(function (s, l) { return s + l.q; }, 0);
+      $("contador").textContent = unidades;
+      $("total-carrito").textContent = formato.format(totalCarrito());
+
+      if (!carrito.length) {
+        const v = document.createElement("p");
+        v.className = "vacio";
+        v.textContent = "Tu carrito está vacío. Añade un producto para empezar.";
+        lista.appendChild(v);
+      }
+
+      carrito.forEach(function (l) {
+        const p = prod(l.n);
+        const fila = document.createElement("div");
+        fila.className = "linea";
+
+        const mini = document.createElement("div");
+        mini.className = "mini";
+        const im = document.createElement("img");
+        im.src = p.imagen; im.alt = p.nombre;
+        im.onerror = function () { mini.textContent = p.nombre.charAt(0).toUpperCase(); };
+        mini.appendChild(im);
+        if (!p.imagen) mini.textContent = p.nombre.charAt(0).toUpperCase();
+
+        const info = document.createElement("div");
+        const nom = document.createElement("div"); nom.className = "nombre"; nom.textContent = p.nombre;
+        const uni = document.createElement("div"); uni.className = "unidad"; uni.textContent = formato.format(p.precio);
+        const cant = document.createElement("div"); cant.className = "cantidad";
+        const menos = document.createElement("button"); menos.type = "button"; menos.textContent = "−";
+        menos.setAttribute("aria-label", "Quitar una unidad de " + p.nombre);
+        menos.onclick = function () { cambiar(l.n, -1); };
+        const num = document.createElement("span"); num.textContent = l.q;
+        const mas = document.createElement("button"); mas.type = "button"; mas.textContent = "+";
+        mas.setAttribute("aria-label", "Añadir una unidad de " + p.nombre);
+        mas.onclick = function () { cambiar(l.n, 1); };
+        cant.append(menos, num, mas);
+        info.append(nom, uni, cant);
+
+        const der = document.createElement("div");
+        const sub = document.createElement("div"); sub.className = "subtotal"; sub.textContent = formato.format(p.precio * l.q);
+        const q = document.createElement("button"); q.type = "button"; q.className = "quitar"; q.textContent = "Quitar";
+        q.onclick = function () { quitar(l.n); };
+        der.append(sub, q);
+
+        fila.append(mini, info, der);
+        lista.appendChild(fila);
+      });
+
+      $("lista-carrito").classList.toggle("oculto", !carrito.length && !$("confirmacion").classList.contains("oculto"));
+
+      // Zona de pago
+      const hayItems = carrito.length > 0;
+      const conSDK = PAYPAL_CLIENT_ID && PAYPAL_CLIENT_ID.indexOf("PEGA") === -1;
+      const puedePagar = conSDK && (!CUENTAS || usuario);
+      $("pie-carrito").classList.toggle("oculto", !hayItems);
+      $("paypal-contenedor").classList.toggle("oculto", !puedePagar);
+      $("aviso-login").classList.toggle("oculto", !(conSDK && CUENTAS && !usuario));
+
+      // Plan B sin Client ID: un enlace de PayPal por producto (se paga cada uno por separado)
+      const alt = $("pago-alternativo");
+      alt.textContent = "";
+      if (!conSDK && hayItems) {
+        carrito.forEach(function (l) {
+          const a = document.createElement("a");
+          a.className = "boton"; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.href = prod(l.n).paypal;
+          a.onclick = function (e) { if (!aceptado) { e.preventDefault(); errorTerminos(); } };
+          a.textContent = "Pagar " + l.n + " con PayPal";
+          alt.appendChild(a);
+        });
+      }
+    }
+
+    function mostrarConfirmacion(idPedido, registrado) {
+      const c = $("confirmacion");
+      c.textContent = "";
+      const h = document.createElement("h3"); h.textContent = "¡Gracias por tu compra!";
+      const p1 = document.createElement("p");
+      p1.textContent = "Hemos recibido tu pago. Tu número de pedido es " + idPedido + ". PayPal te enviará el recibo por correo.";
+      const p2 = document.createElement("p");
+      p2.textContent = "Procesaremos tu pedido en un máximo de " + HORAS_PROCESAMIENTO + " horas y lo recibirás, como máximo, en " + HORAS_ENTREGA + " horas.";
+      c.append(h, p1, p2);
+      if (registrado === true) {
+        const p3 = document.createElement("p");
+        p3.textContent = "Puedes ver el estado de tu pedido en Mi cuenta (botón de arriba).";
+        c.append(p3);
+      } else if (registrado === false) {
+        const p3 = document.createElement("p");
+        p3.textContent = "El pago está hecho, pero aún no pudimos guardar el pedido en tu cuenta. Lo reintentaremos automáticamente la próxima vez que entres.";
+        c.append(p3);
+      }
+      const p4 = document.createElement("p");
+      p4.textContent = "Si tienes cualquier duda, ponte en contacto con nuestro soporte oficial e indica tu número de pedido.";
+      const a = document.createElement("a");
+      a.className = "boton boton--telegram"; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.href = TELEGRAM; a.textContent = "Contactar con soporte";
+      c.append(p4, a);
+      c.classList.remove("oculto");
+      $("lista-carrito").classList.add("oculto");
+      $("contenido-carrito").scrollTop = 0;
+    }
+
+    // Carga de PayPal (botones del carrito con un solo pago)
+    if (PAYPAL_CLIENT_ID && PAYPAL_CLIENT_ID.indexOf("PEGA") === -1) {
+      const sdk = document.createElement("script");
+      sdk.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(PAYPAL_CLIENT_ID) +
+                "&currency=" + MONEDA + "&components=buttons";
+      sdk.onload = function () {
+        paypal.Buttons({
+          style: { layout: "vertical", shape: "rect", label: "pay" },
+          onClick: function (data, actions) {
+            if (!aceptado) { errorTerminos(); return actions.reject(); }
+            return actions.resolve();
+          },
+          createOrder: function (data, actions) {
+            const items = carrito.map(function (l) {
+              const p = prod(l.n);
+              return { name: p.nombre, sku: p.id, quantity: String(l.q), category: "DIGITAL_GOODS",
+                       unit_amount: { currency_code: MONEDA, value: p.precio.toFixed(2) } };
+            });
+            const total = totalCarrito().toFixed(2);
+            return actions.order.create({
+              purchase_units: [{
+                amount: { currency_code: MONEDA, value: total,
+                          breakdown: { item_total: { currency_code: MONEDA, value: total } } },
+                items: items
+              }]
+            });
+          },
+          onApprove: function (data, actions) {
+            return actions.order.capture().then(async function (detalles) {
+              carrito = []; guardar(); renderCarrito();
+              let registrado = null;   // null = cuentas desactivadas
+              if (CUENTAS && usuario) registrado = await registrarPedido(detalles.id);
+              mostrarConfirmacion(detalles.id, registrado);
+              $("pie-carrito").classList.add("oculto");
+            });
+          },
+          onError: function () {
+            alert("No se pudo completar el pago. Inténtalo de nuevo o escríbenos por Telegram.");
+          }
+        }).render("#paypal-contenedor");
+      };
+      document.head.appendChild(sdk);
+    }
+
+    /* ---------------- ACEPTACIÓN DE CONDICIONES ---------------- */
+    function sincronizarAceptado(v) {
+      aceptado = v;
+      $("acepto").checked = v;
+      $("acepto2").checked = v;
+      $("continuar-pago").disabled = !v;
+      if (v) $("error-terminos").classList.add("oculto");
+    }
+    function errorTerminos() { $("error-terminos").classList.remove("oculto"); $("acepto").focus(); }
+    function pedirAceptacion(url) {
+      destinoPago = url;
+      sincronizarAceptado(false);
+      $("dlg-terminos").showModal();
+    }
+    $("acepto").onchange = function () { sincronizarAceptado($("acepto").checked); };
+    $("acepto2").onchange = function () { sincronizarAceptado($("acepto2").checked); };
+    $("continuar-pago").onclick = function () {
+      if (!aceptado) return;
+      $("dlg-terminos").close();
+      window.open(destinoPago, "_blank", "noopener,noreferrer");
+    };
+    $("ver-politicas2").onclick = function () { $("dlg-terminos").close(); };
+
+    /* ---------------- CUENTAS DE CLIENTE (Supabase) ---------------- */
+    const el = function (t, c, x) { const n = document.createElement(t); if (c) n.className = c; if (x !== undefined) n.textContent = x; return n; };
+
+    document.querySelectorAll("[data-cerrar]").forEach(function (b) { b.onclick = function () { b.closest("dialog").close(); }; });
+    ["dlg-auth", "dlg-cuenta"].forEach(function (id) {
+      $(id).addEventListener("click", function (e) { if (e.target === $(id)) $(id).close(); });
+    });
+
+    // Pedidos pagados que no se pudieron guardar (se reintentan al volver a entrar)
+    const CLAVE_PEND = "digitalstore_pendientes";
+    function leerPend() { try { return JSON.parse(localStorage.getItem(CLAVE_PEND)) || []; } catch (e) { return []; } }
+    function escribirPend(a) { try { localStorage.setItem(CLAVE_PEND, JSON.stringify(a)); } catch (e) {} }
+
+    async function enviarPedido(id) {
+      const r = await sb.functions.invoke("registrar-pedido", { body: { paypal_order_id: id } });
+      if (r.error) throw r.error;
+    }
+    async function registrarPedido(id) {
+      try { await enviarPedido(id); return true; }
+      catch (e) {
+        const a = leerPend();
+        if (!a.some(function (x) { return x.id === id; })) a.push({ id: id, uid: usuario.id });
+        escribirPend(a);
+        return false;
+      }
+    }
+    async function reintentarPendientes() {
+      if (!usuario) return;
+      const todos = leerPend();
+      const mios = todos.filter(function (x) { return x.uid === usuario.id; });
+      if (!mios.length) return;
+      const quedan = [];
+      for (const x of mios) { try { await enviarPedido(x.id); } catch (e) { quedan.push(x); } }
+      escribirPend(todos.filter(function (x) { return x.uid !== usuario.id; }).concat(quedan));
+    }
+
+    // Ventana de acceso
+    let modoAuth = "entrar";
+    const TITULOS = { entrar: "Entrar", registro: "Crear cuenta", recuperar: "Recuperar contraseña", nueva: "Nueva contraseña" };
+    const BOTONES = { entrar: "Entrar", registro: "Crear cuenta", recuperar: "Enviar enlace", nueva: "Guardar contraseña" };
+    const ENLACES = {
+      entrar: [["Crear cuenta", "registro"], ["¿Olvidaste tu contraseña?", "recuperar"]],
+      registro: [["Ya tengo cuenta", "entrar"]],
+      recuperar: [["Volver", "entrar"]],
+      nueva: []
+    };
+    function mensajeAuth(t, error) { const m = $("msg-auth"); m.textContent = t; m.className = "msg" + (error ? " error" : ""); }
+    function setModoAuth(m) {
+      modoAuth = m;
+      $("titulo-auth").textContent = TITULOS[m];
+      $("auth-enviar").textContent = BOTONES[m];
+      $("campo-email").classList.toggle("oculto", m === "nueva");
+      $("campo-pass").classList.toggle("oculto", m === "recuperar");
+      $("email").required = m !== "nueva";
+      $("pass").required = m !== "recuperar";
+      $("pass").autocomplete = m === "entrar" ? "current-password" : "new-password";
+      const cont = $("enlaces-auth");
+      cont.textContent = "";
+      ENLACES[m].forEach(function (par) {
+        const b = el("button", "enlace-btn", par[0]); b.type = "button";
+        b.onclick = function () { setModoAuth(par[1]); mensajeAuth(""); };
+        cont.appendChild(b);
+      });
+    }
+    function abrirAuth(m) {
+      setModoAuth(m || "entrar"); mensajeAuth("");
+      if (!$("dlg-auth").open) $("dlg-auth").showModal();
+    }
+    function traducir(msg) {
+      msg = (msg || "").toLowerCase();
+      if (msg.indexOf("invalid login") > -1) return "Correo o contraseña incorrectos.";
+      if (msg.indexOf("not confirmed") > -1) return "Confirma tu correo (te lo enviamos al registrarte) antes de entrar.";
+      if (msg.indexOf("already registered") > -1) return "Ese correo ya tiene cuenta. Entra o recupera tu contraseña.";
+      if (msg.indexOf("password") > -1 && msg.indexOf("least") > -1) return "La contraseña debe tener al menos 8 caracteres.";
+      if (msg.indexOf("rate limit") > -1) return "Demasiados intentos. Espera unos minutos.";
+      return "No se pudo completar. Revisa los datos e inténtalo de nuevo.";
+    }
+    $("form-auth").onsubmit = async function (e) {
+      e.preventDefault();
+      const email = $("email").value.trim(), pass = $("pass").value;
+      if (modoAuth !== "nueva" && !email) return mensajeAuth("Escribe tu correo.", true);
+      if (modoAuth !== "recuperar" && pass.length < 8) return mensajeAuth("La contraseña debe tener al menos 8 caracteres.", true);
+      mensajeAuth("Un momento...");
+      const volver = location.origin + location.pathname;
+      let r;
+      try {
+        if (modoAuth === "entrar") r = await sb.auth.signInWithPassword({ email: email, password: pass });
+        else if (modoAuth === "registro") r = await sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: volver } });
+        else if (modoAuth === "recuperar") r = await sb.auth.resetPasswordForEmail(email, { redirectTo: volver });
+        else r = await sb.auth.updateUser({ password: pass });
+      } catch (err) { return mensajeAuth("No hay conexión. Inténtalo de nuevo.", true); }
+      if (r.error) return mensajeAuth(traducir(r.error.message), true);
+      if (modoAuth === "registro" && !(r.data && r.data.session)) {
+        return mensajeAuth("Te enviamos un correo para confirmar tu cuenta. Confírmalo y vuelve a entrar.");
+      }
+      if (modoAuth === "recuperar") return mensajeAuth("Si ese correo tiene cuenta, recibirás un enlace para crear una nueva contraseña.");
+      $("form-auth").reset();
+      $("dlg-auth").close();
+    };
+
+    // Mi cuenta y pedidos
+    const ESTADOS = { pagado: "Pagado", revisar: "En revisión" };
+    async function abrirCuenta() {
+      $("cuenta-email").textContent = usuario.email;
+      $("dlg-cuenta").showModal();
+      const lista = $("lista-pedidos");
+      lista.textContent = "Cargando tus pedidos...";
+      await reintentarPendientes();
+      const r = await sb.from("pedidos").select("*").order("creado_en", { ascending: false });
+      lista.textContent = "";
+      if (r.error) { lista.appendChild(el("p", "msg error", "No pudimos cargar tus pedidos. Inténtalo más tarde.")); return; }
+      if (!r.data.length) { lista.appendChild(el("p", "msg", "Todavía no tienes pedidos.")); return; }
+      r.data.forEach(function (p) {
+        const caja = el("div", "pedido");
+        const fila = el("div", "fila");
+        fila.append(el("span", "", new Intl.NumberFormat("es-ES", { style: "currency", currency: p.moneda }).format(p.total)),
+                    el("span", "etiqueta", ESTADOS[p.estado] || p.estado));
+        caja.appendChild(fila);
+        caja.appendChild(el("div", "fecha", new Date(p.creado_en).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }) + " · Pedido " + p.paypal_order_id));
+        const ul = el("ul");
+        (p.items || []).forEach(function (it) { ul.appendChild(el("li", "", it.cantidad + " × " + it.nombre)); });
+        caja.appendChild(ul);
+        if (p.entrega_url && /^https:\/\//i.test(p.entrega_url)) {
+          const a = el("a", "boton", "Acceder a tu producto");
+          a.href = p.entrega_url; a.target = "_blank"; a.rel = "noopener noreferrer";
+          caja.appendChild(a);
+        } else if (p.estado === "revisar") {
+          caja.appendChild(el("p", "nota", "Estamos revisando este pago. Te escribiremos si hace falta."));
+        } else {
+          caja.appendChild(el("p", "nota", "Estamos preparando tu entrega. Si tarda, escríbenos por Telegram."));
+        }
+        lista.appendChild(caja);
+      });
+    }
+    $("salir").onclick = async function () { await sb.auth.signOut(); $("dlg-cuenta").close(); };
+    $("ver-politicas").onclick = function () { ultimoFoco = null; cerrarCarrito(); };
+    $("login-carrito").onclick = function () { abrirAuth("entrar"); };
+    $("btn-cuenta").onclick = function () { if (usuario) abrirCuenta(); else abrirAuth("entrar"); };
+
+    function iniciarCuentas() {
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      cargarTienda();
+      sb.auth.onAuthStateChange(function (evento, sesion) {
+        usuario = sesion ? sesion.user : null;
+        $("btn-cuenta").textContent = usuario ? "Mi cuenta" : "Entrar";
+        renderCarrito();
+        if (evento === "PASSWORD_RECOVERY") setTimeout(function () { abrirAuth("nueva"); }, 0);
+        setTimeout(comprobarAdmin, 0);
+        if (usuario) setTimeout(reintentarPendientes, 0);   // fuera del callback para evitar bloqueos
+      });
+    }
+    if (CUENTAS) {
+      $("btn-cuenta").classList.remove("oculto");
+      const lib = document.createElement("script");
+      lib.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
+      lib.onload = iniciarCuentas;
+      lib.onerror = function () { $("btn-cuenta").classList.add("oculto"); pintarProductos(); renderCarrito(); };
+      document.head.appendChild(lib);
+    }
+
+    /* ---------------- PINTAR TIENDA (productos y textos) ---------------- */
+    function pintarTextos() {
+      document.title = NOMBRE_TIENDA + " | Productos digitales exclusivos";
+      $("titulo-tienda").textContent = NOMBRE_TIENDA;
+      $("nombre-pie").textContent = NOMBRE_TIENDA;
+      const partes = NOMBRE_TIENDA.trim().split(" ");
+      const marca = $("marca");
+      marca.textContent = "";
+      if (partes.length > 1) { const ult = partes.pop(); marca.append(partes.join(" ") + " ", el("span", "", ult)); }
+      else marca.textContent = NOMBRE_TIENDA;
+      $("descripcion-tienda").textContent = DESCRIPCION_TIENDA;
+      $("anio").textContent = new Date().getFullYear();
+      const c = $("correo"); c.href = "mailto:" + CORREO; c.textContent = CORREO;
+      document.querySelectorAll("[data-telegram]").forEach(function (a) { a.href = TELEGRAM; });
+      const H = { procesamiento: HORAS_PROCESAMIENTO, entrega: HORAS_ENTREGA, devolucion: HORAS_DEVOLUCION };
+      document.querySelectorAll("[data-horas]").forEach(function (s) { s.textContent = H[s.dataset.horas]; });
+    }
+    function pintarProductos() {
+      const g = $("rejilla");
+      g.textContent = "";
+      g.append(...PRODUCTOS.map(crearTarjeta));
+      actualizarLD();
+    }
+    function aplicarConfig(c) {
+      if (c.nombre) NOMBRE_TIENDA = c.nombre;
+      if (c.descripcion) DESCRIPCION_TIENDA = c.descripcion;
+      if (c.correo) CORREO = c.correo;
+      if (c.telegram && /^https:\/\//i.test(c.telegram)) TELEGRAM = c.telegram;
+      pintarTextos();
+    }
+    // Lee productos y textos publicados en Supabase (los ve cualquier visitante)
+    async function cargarTienda() {
+      try {
+        const res = await Promise.all([
+          sb.from("productos").select("*").eq("activo", true).order("orden", { ascending: true }).order("nombre", { ascending: true }),
+          sb.from("tienda_config").select("*").eq("id", 1).maybeSingle()
+        ]);
+        if (res[1].data) aplicarConfig(res[1].data);
+        if (res[0].data && res[0].data.length) {
+          PRODUCTOS = res[0].data.map(function (p) {
+            return { id: p.id, nombre: p.nombre, precio: Number(p.precio), descripcion: p.descripcion, imagen: p.imagen, paypal: p.paypal };
+          });
+        }
+      } catch (e) { /* si falla, se usan los productos de respaldo */ }
+      pintarProductos();
+      renderCarrito();
+    }
+
+    /* ---------------- AJUSTES (solo administrador) ---------------- */
+    let esAdmin = false;
+    async function comprobarAdmin() {
+      esAdmin = false;
+      if (usuario) {
+        const r = await sb.from("admins").select("user_id").eq("user_id", usuario.id);
+        esAdmin = !r.error && !!r.data && r.data.length > 0;
+      }
+      $("btn-ajustes").classList.toggle("oculto", !esAdmin);
+    }
+    function campoAdm(txt, nodo) { const l = el("label", "campo2"); l.append(txt, nodo); return l; }
+    function entrada(tipo, valor, extra) {
+      const i = el("input"); i.type = tipo; i.value = valor == null ? "" : valor;
+      if (extra) Object.assign(i, extra);
+      return i;
+    }
+    function areaTexto(valor, filas, max) { const a = el("textarea"); a.rows = filas; a.maxLength = max; a.value = valor || ""; return a; }
+    function aviso() {
+      const m = el("p", "msg");
+      m.dec = function (t, error) { m.textContent = t; m.className = "msg" + (error ? " error" : ""); };
+      return m;
+    }
+    const soloHttps = function (u) { return /^https:\/\//i.test(u); };
+
+    const TABS = [["productos", "Productos"], ["textos", "Textos"], ["pedidos", "Pedidos"]];
+    function abrirAdmin() { if (!$("dlg-admin").open) $("dlg-admin").showModal(); verTab("productos"); }
+    function verTab(t) {
+      const cont = $("tabs-admin"); cont.textContent = "";
+      TABS.forEach(function (x) {
+        const b = el("button", "tab", x[1]); b.type = "button"; b.setAttribute("role", "tab");
+        b.setAttribute("aria-selected", x[0] === t ? "true" : "false");
+        b.onclick = function () { verTab(x[0]); };
+        cont.appendChild(b);
+      });
+      const p = $("panel-admin"); p.textContent = "";
+      if (t === "productos") tabProductos(p); else if (t === "textos") tabTextos(p); else tabPedidos(p);
+    }
+
+    async function tabProductos(cont) {
+      cont.appendChild(el("p", "msg", "Los cambios se publican al pulsar «Guardar» en cada producto y los ven todos los visitantes."));
+      const nuevo = el("button", "boton", "Añadir producto"); nuevo.type = "button"; nuevo.style.width = "auto";
+      const lista = el("div", "", "Cargando...");
+      cont.append(nuevo, lista);
+      const r = await sb.from("productos").select("*").order("orden", { ascending: true }).order("nombre", { ascending: true });
+      lista.textContent = "";
+      if (r.error) { lista.appendChild(el("p", "msg error", "No se pudieron cargar los productos. ¿Ejecutaste ajustes.sql en Supabase?")); return; }
+      r.data.forEach(function (p) { lista.appendChild(fichaProducto(p, false)); });
+      nuevo.onclick = function () {
+        lista.prepend(fichaProducto({ id: "p" + Date.now().toString(36), nombre: "", precio: 0, descripcion: "", imagen: "", paypal: "", activo: true, orden: r.data.length + 1 }, true));
+      };
+    }
+
+    function fichaProducto(p, nuevo) {
+      let existe = !nuevo;
+      const f = el("div", "pedido");
+      const nombre = entrada("text", p.nombre, { maxLength: 80 });
+      const precio = entrada("number", p.precio, { min: 0, step: "0.01" });
+      const desc = areaTexto(p.descripcion, 3, 300);
+      const imagen = entrada("text", p.imagen, { placeholder: "Sube una imagen o pega un enlace https://..." });
+      const subir = entrada("file"); subir.accept = "image/jpeg,image/png,image/webp,image/gif";
+      const paypal = entrada("url", p.paypal, { placeholder: "https://www.paypal.com/ncp/payment/..." });
+      const orden = entrada("number", p.orden, { step: "1" });
+      const activo = entrada("checkbox"); activo.checked = !!p.activo;
+      const chk = el("label", "chk"); chk.append(activo, " Visible en la tienda");
+      const msg = aviso();
+
+      subir.onchange = async function () {
+        const a = subir.files[0]; if (!a) return;
+        const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" }[a.type];
+        if (!ext) return msg.dec("Usa una imagen JPG, PNG, WEBP o GIF.", true);
+        if (a.size > 2 * 1024 * 1024) return msg.dec("La imagen pesa más de 2 MB. Reduce su tamaño.", true);
+        msg.dec("Subiendo imagen...");
+        const ruta = p.id + "-" + Date.now() + "." + ext;
+        const s = await sb.storage.from("imagenes").upload(ruta, a, { contentType: a.type, cacheControl: "31536000" });
+        if (s.error) return msg.dec("No se pudo subir la imagen. ¿Ejecutaste ajustes.sql?", true);
+        imagen.value = sb.storage.from("imagenes").getPublicUrl(ruta).data.publicUrl;
+        msg.dec("Imagen subida. Pulsa Guardar para publicarla.");
+      };
+
+      const guardar = el("button", "boton", "Guardar"); guardar.type = "button";
+      guardar.onclick = async function () {
+        const n = nombre.value.trim(), pp = paypal.value.trim(), im = imagen.value.trim();
+        const pr = Number(precio.value);
+        if (!n) return msg.dec("Escribe el nombre del producto.", true);
+        if (precio.value === "" || !(pr >= 0)) return msg.dec("El precio no es válido.", true);
+        if (!soloHttps(pp)) return msg.dec("El enlace de PayPal debe empezar por https://", true);
+        if (im && !/^(https:\/\/|imagenes\/)/i.test(im)) return msg.dec("La imagen debe subirse aquí, ser un enlace https:// o una ruta imagenes/...", true);
+        msg.dec("Guardando...");
+        const r = await sb.from("productos").upsert({
+          id: p.id, nombre: n, precio: Math.round(pr * 100) / 100, descripcion: desc.value.trim(),
+          imagen: im, paypal: pp, activo: activo.checked, orden: parseInt(orden.value, 10) || 0
+        });
+        if (r.error) return msg.dec("No se pudo guardar. Comprueba que tu cuenta es de administrador.", true);
+        existe = true;
+        msg.dec("Guardado. Ya lo ven todos los visitantes.");
+        cargarTienda();
+      };
+      const borrar = el("button", "boton peligro", "Eliminar"); borrar.type = "button";
+      borrar.onclick = async function () {
+        if (!existe) return f.remove();
+        if (!confirm("¿Eliminar este producto? Esta acción no se puede deshacer.")) return;
+        const r = await sb.from("productos").delete().eq("id", p.id);
+        if (r.error) return msg.dec("No se pudo eliminar.", true);
+        f.remove(); cargarTienda();
+      };
+
+      const dos = el("div", "dos");
+      dos.append(campoAdm("Nombre", nombre), campoAdm("Precio (" + MONEDA + ")", precio));
+      f.append(dos, campoAdm("Descripción corta", desc),
+               campoAdm("Imagen (enlace)", imagen), campoAdm("Subir imagen desde tu dispositivo (máx. 2 MB)", subir),
+               campoAdm("Enlace de pago de PayPal", paypal), campoAdm("Orden (1 sale primero)", orden), chk, msg);
+      const bt = el("div", "botones"); bt.append(guardar, borrar); f.appendChild(bt);
+      return f;
+    }
+
+    function tabTextos(cont) {
+      const nombre = entrada("text", NOMBRE_TIENDA, { maxLength: 60 });
+      const desc = areaTexto(DESCRIPCION_TIENDA, 3, 200);
+      const correo = entrada("email", CORREO);
+      const tg = entrada("url", TELEGRAM);
+      const msg = aviso();
+      const g = el("button", "boton", "Guardar textos"); g.type = "button"; g.style.width = "auto";
+      g.onclick = async function () {
+        if (!nombre.value.trim()) return msg.dec("Escribe el nombre de la tienda.", true);
+        if (!soloHttps(tg.value.trim())) return msg.dec("El enlace de Telegram debe empezar por https://", true);
+        msg.dec("Guardando...");
+        const fila = { id: 1, nombre: nombre.value.trim(), descripcion: desc.value.trim(), correo: correo.value.trim(), telegram: tg.value.trim() };
+        const r = await sb.from("tienda_config").upsert(fila);
+        if (r.error) return msg.dec("No se pudo guardar. Comprueba que tu cuenta es de administrador.", true);
+        aplicarConfig(fila);
+        msg.dec("Guardado. Ya lo ven todos los visitantes.");
+      };
+      cont.append(campoAdm("Nombre de la tienda", nombre), campoAdm("Frase bajo el título principal", desc),
+                  campoAdm("Correo de soporte", correo), campoAdm("Enlace de Telegram de soporte", tg), msg, g);
+    }
+
+    async function tabPedidos(cont) {
+      const lista = el("div", "msg", "Cargando pedidos...");
+      cont.appendChild(lista);
+      const r = await sb.from("pedidos").select("*").order("creado_en", { ascending: false }).limit(100);
+      lista.textContent = ""; lista.className = "";
+      if (r.error) { lista.appendChild(el("p", "msg error", "No se pudieron cargar los pedidos. ¿Ejecutaste ajustes.sql?")); return; }
+      if (!r.data.length) { lista.appendChild(el("p", "msg", "Todavía no hay pedidos.")); return; }
+      r.data.forEach(function (p) {
+        const caja = el("div", "pedido");
+        const fila = el("div", "fila");
+        fila.append(el("span", "", new Intl.NumberFormat("es-ES", { style: "currency", currency: p.moneda }).format(p.total)),
+                    el("span", "etiqueta", ESTADOS[p.estado] || p.estado));
+        caja.appendChild(fila);
+        caja.appendChild(el("div", "fecha", new Date(p.creado_en).toLocaleString("es-ES") + " · " + (p.email || "sin correo") + " · " + p.paypal_order_id));
+        const ul = el("ul");
+        (p.items || []).forEach(function (it) { ul.appendChild(el("li", "", it.cantidad + " × " + it.nombre)); });
+        caja.appendChild(ul);
+        if (p.estado === "revisar") caja.appendChild(el("p", "nota", "El importe pagado no coincide con el catálogo. Compruébalo en tu panel de PayPal."));
+        const estado = el("select");
+        [["pagado", "Pagado"], ["revisar", "En revisión"]].forEach(function (o) {
+          const op = el("option", "", o[1]); op.value = o[0]; if (p.estado === o[0]) op.selected = true; estado.appendChild(op);
+        });
+        const url = entrada("url", p.entrega_url, { placeholder: "https://enlace-de-descarga-o-acceso" });
+        const msg = aviso();
+        const g = el("button", "boton", "Guardar pedido"); g.type = "button";
+        g.onclick = async function () {
+          const u = url.value.trim();
+          if (u && !soloHttps(u)) return msg.dec("El enlace de entrega debe empezar por https://", true);
+          msg.dec("Guardando...");
+          const rr = await sb.from("pedidos").update({ estado: estado.value, entrega_url: u || null }).eq("id", p.id);
+          msg.dec(rr.error ? "No se pudo guardar." : "Guardado. El cliente ya lo ve en Mi cuenta.", !!rr.error);
+        };
+        caja.append(campoAdm("Estado", estado), campoAdm("Enlace de entrega para el cliente", url), msg, g);
+        lista.appendChild(caja);
+      });
+    }
+    $("btn-ajustes").onclick = abrirAdmin;
+
+    /* ---------------- ARRANQUE ---------------- */
+    function actualizarLD() {
+      const viejo = $("ld-productos"); if (viejo) viejo.remove();
+      const ld = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "itemListElement": PRODUCTOS.map(function (p, i) {
+          return {
+            "@type": "ListItem", "position": i + 1,
+            "item": {
+              "@type": "Product", "name": p.nombre, "description": p.descripcion,
+              "image": p.imagen ? new URL(p.imagen, location.href).href : undefined,
+              "offers": { "@type": "Offer", "price": p.precio, "priceCurrency": MONEDA, "availability": "https://schema.org/InStock", "url": p.paypal }
+            }
+          };
+        })
+      };
+      const s = document.createElement("script");
+      s.id = "ld-productos"; s.type = "application/ld+json"; s.textContent = JSON.stringify(ld);
+      document.head.appendChild(s);
+    }
+
+    pintarTextos();
+    if (CUENTAS) $("rejilla").appendChild(el("p", "msg", "Cargando productos..."));
+    else pintarProductos();
+    renderCarrito();
+  </script>
+</body>
+</html>
