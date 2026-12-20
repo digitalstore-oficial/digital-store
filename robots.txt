@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Cambia TU-USUARIO y TU-REPOSITORIO por los tuyos
-Sitemap: https://TU-USUARIO.github.io/TU-REPOSITORIO/sitemap.xml
+Sitemap: https://jonielterrible-stack.github.io/digital-store/sitemap.xml
