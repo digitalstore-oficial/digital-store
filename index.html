@@ -493,6 +493,24 @@
       padding: .15rem .5rem; border-radius: 999px; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0;
     }
 
+    /* ===== Ofertas en el carrito ===== */
+    .linea .unidad.con-oferta { gap: .1rem .4rem; align-items: center; }
+    .linea .unidad .precio-anterior { font-size: .8rem; }
+    .linea .unidad .precio-actual { color: var(--texto); font-weight: 800; font-size: .9rem; }
+    .linea .subtotal { white-space: nowrap; }
+    .linea .subtotal-antes { display: block; font-size: .78rem; font-weight: 400; line-height: 1.2; }
+    .ahorro {
+      display: flex; justify-content: space-between; align-items: center; gap: .6rem;
+      margin: -.2rem 0 .9rem; padding: .5rem .75rem; border-radius: 10px;
+      background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; font-size: .92rem;
+    }
+    .ahorro strong { font-weight: 800; }
+    @media (max-width: 480px) {
+      .linea { grid-template-columns: 48px 1fr auto; gap: .6rem; }
+      .linea .mini { width: 48px; height: 48px; }
+      .linea .nombre { font-size: .9rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .boton, .velo, .panel, .toast, .tarjeta, .tarjeta .imagen img { transition: none; }
@@ -669,6 +687,7 @@
     </div>
     <footer id="pie-carrito">
       <div class="total"><span>Total</span><span id="total-carrito">0</span></div>
+      <div class="ahorro oculto" id="ahorro-carrito"><span>Te ahorras:</span><strong id="ahorro-valor"></strong></div>
       <label class="chk-terminos">
         <input type="checkbox" id="acepto">
         <span>He leído y acepto las <a href="#politicas" id="ver-politicas">condiciones de compra</a>: entrega máxima de <span data-horas="entrega">24</span> horas, devoluciones solo durante las primeras <span data-horas="devolucion">24</span> horas y sin garantía.</span>
@@ -1294,6 +1313,14 @@
       $("contador").textContent = unidades;
       $("total-carrito").textContent = formato.format(totalCarrito());
 
+      // Ahorro total por ofertas (solo informativo; no afecta al total que se cobra)
+      const ahorro = Math.round(carrito.reduce(function (s, l) {
+        const p = prod(l.n);
+        return p && p.precio_anterior > p.precio ? s + (p.precio_anterior - p.precio) * l.q : s;
+      }, 0) * 100) / 100;
+      $("ahorro-valor").textContent = formato.format(ahorro);
+      $("ahorro-carrito").classList.toggle("oculto", !(ahorro > 0));
+
       if (!carrito.length) {
         const v = document.createElement("p");
         v.className = "vacio";
@@ -1316,7 +1343,22 @@
 
         const info = document.createElement("div");
         const nom = document.createElement("div"); nom.className = "nombre"; nom.textContent = p.nombre;
-        const uni = document.createElement("div"); uni.className = "unidad"; uni.textContent = formato.format(p.precio);
+        const oferta = p.precio_anterior > p.precio;   // oferta: precio anterior mayor que el actual
+        const uni = document.createElement("div"); uni.className = "unidad";
+        if (oferta) {
+          uni.classList.add("con-oferta");
+          const antes = document.createElement("del"); antes.className = "precio-anterior";
+          const srAntes = document.createElement("span"); srAntes.className = "sr-solo"; srAntes.textContent = "Precio anterior: ";
+          antes.append(srAntes, formato.format(p.precio_anterior));
+          const ahora = document.createElement("strong"); ahora.className = "precio-actual"; ahora.textContent = formato.format(p.precio);
+          uni.append(antes, ahora);
+          const pct = Math.round((1 - p.precio / p.precio_anterior) * 100);
+          if (pct > 0) {
+            const d = document.createElement("span"); d.className = "descuento"; d.textContent = "-" + pct + "%";
+            d.setAttribute("aria-label", pct + "% de descuento");
+            uni.appendChild(d);
+          }
+        } else uni.textContent = formato.format(p.precio);
         const cant = document.createElement("div"); cant.className = "cantidad";
         const menos = document.createElement("button"); menos.type = "button"; menos.textContent = "−";
         menos.setAttribute("aria-label", "Quitar una unidad de " + p.nombre);
@@ -1329,7 +1371,13 @@
         info.append(nom, uni, cant);
 
         const der = document.createElement("div");
-        const sub = document.createElement("div"); sub.className = "subtotal"; sub.textContent = formato.format(p.precio * l.q);
+        const sub = document.createElement("div"); sub.className = "subtotal";
+        if (oferta) {
+          const subAntes = document.createElement("del"); subAntes.className = "precio-anterior subtotal-antes";
+          const srSub = document.createElement("span"); srSub.className = "sr-solo"; srSub.textContent = "Subtotal anterior: ";
+          subAntes.append(srSub, formato.format(p.precio_anterior * l.q));
+          sub.append(subAntes, formato.format(p.precio * l.q));
+        } else sub.textContent = formato.format(p.precio * l.q);
         const q = document.createElement("button"); q.type = "button"; q.className = "quitar"; q.textContent = "Quitar";
         q.onclick = function () { quitar(l.n); };
         der.append(sub, q);
